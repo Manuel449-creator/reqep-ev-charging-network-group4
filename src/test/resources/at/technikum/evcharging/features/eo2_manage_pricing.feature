@@ -1,3 +1,4 @@
+# Planned for IA7 / FA9; intentionally no IA6 scenarios.
 # Epic E-O2: Manage Pricing (Persona: Owner)
 # User Stories: O-08, O-09, O-11
 # Add at least two Scenarios per User Story (IA6/IA7) and at least two

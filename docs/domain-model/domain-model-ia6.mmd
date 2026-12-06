@@ -1,0 +1,64 @@
+classDiagram
+direction TB
+class Main {
+  -LocationManager locationManager
+  -CustomerManager customerManager
+  +main(String[] args)$ void
+  -runDemo() void
+}
+class LocationManager {
+  -Map~String,Location~ locations
+  +createLocation(String name) Location
+  +getLocation(String name) Location
+  +getLocations() List~Location~
+}
+class CustomerManager {
+  -Map~String,Customer~ customers
+  +registerCustomer(String name) Customer
+  +getCustomer(String name) Customer
+  +getCustomers() List~Customer~
+}
+class Location {
+  -String name
+  -Map~String,ChargingPoint~ chargingPoints
+  +Location(String name)
+  +getName() String
+  +addChargingPoint(String id, ChargingMode mode) ChargingPoint
+  +getChargingPoint(String id) ChargingPoint
+  +getChargingPoints() List~ChargingPoint~
+}
+class Customer {
+  -String name
+  -BigDecimal balance
+  +Customer(String name)
+  +getName() String
+  +getBalance() BigDecimal
+}
+class ChargingPoint {
+  -String id
+  -ChargingMode chargingMode
+  -OperatingStatus operatingStatus
+  +getId() String
+  +getChargingMode() ChargingMode
+  +getOperatingStatus() OperatingStatus
+  +setOperatingStatus(OperatingStatus status) void
+  +isAvailable() boolean
+}
+class ChargingMode {
+  <<enumeration>>
+  AC
+  DC
+}
+class OperatingStatus {
+  <<enumeration>>
+  AVAILABLE
+  OCCUPIED
+  OUT_OF_ORDER
+}
+Main "1" *-- "1" LocationManager
+Main "1" *-- "1" CustomerManager
+LocationManager "1" *-- "0..*" Location : locations
+CustomerManager "1" o-- "0..*" Customer : customers
+Location "1" *-- "0..*" ChargingPoint : chargingPoints
+ChargingPoint ..> ChargingMode : fixed type
+ChargingPoint ..> OperatingStatus : current state

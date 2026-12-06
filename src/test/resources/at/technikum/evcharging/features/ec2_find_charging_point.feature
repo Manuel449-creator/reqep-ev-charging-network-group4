@@ -1,3 +1,4 @@
+# Planned for IA7 / FA9; intentionally no IA6 scenarios.
 # Epic E-C2: Find Charging Point (Persona: Customer)
 # User Stories: C-08, C-09
 # Add at least two Scenarios per User Story (IA6/IA7) and at least two

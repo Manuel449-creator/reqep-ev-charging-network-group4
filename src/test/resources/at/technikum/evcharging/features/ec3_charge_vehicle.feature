@@ -1,3 +1,4 @@
+# Planned for IA7 / FA9; intentionally no IA6 scenarios.
 # Epic E-C3: Charge Vehicle (Persona: Customer)
 # User Stories: C-10, C-11, C-12, C-13, C-14
 # Add at least two Scenarios per User Story (IA6/IA7) and at least two

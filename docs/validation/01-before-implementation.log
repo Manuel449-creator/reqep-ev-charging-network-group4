@@ -1,0 +1,1701 @@
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ------------------< at.technikum:ev-charging-network >------------------
+[INFO] Building EV Charging Network 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.4.0:resources (default-resources) @ ev-charging-network ---
+[INFO] skip non existing resourceDirectory /Users/manuelwagner/Documents/Codex/2026-12-06/erledig/work/project/src/main/resources
+[INFO]
+[INFO] --- compiler:3.16.0:compile (default-compile) @ ev-charging-network ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ ev-charging-network ---
+[INFO] Copying 8 resources from src/test/resources to target/test-classes
+[INFO]
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ ev-charging-network ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug release 21] to target/test-classes
+[INFO]
+[INFO] --- surefire:3.6.1:test (default-test) @ ev-charging-network ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running at.technikum.evcharging.RunCucumberTest
+
+@IA6 @E-C1 @C-01
+Scenario: Register five Customers with new prepaid Customer Accounts # classpath:at/technikum/evcharging/features/ec1_get_started.feature:9
+  ■ When the following Customers register:
+      | Customer     |
+      | Alex Morgan  |
+      | Sam Taylor   |
+      | Jamie Lee    |
+      | Robin Parker |
+      | Casey Jordan |
+  ↷ Then exactly those 5 Customers are registered
+  ↷ And every new Customer Account has a Balance of "0.00"
+
+@IA6 @E-C1 @C-01 @error
+Scenario: Reject a duplicate Customer name                                     # classpath:at/technikum/evcharging/features/ec1_get_started.feature:21
+  ■ Given Customer "Alex Morgan" is registered
+  ↷ When a Customer tries to register as " alex morgan "
+  ↷ Then the operation is rejected with "Customer already exists: alex morgan"
+  ↷ And 1 Customers are registered
+
+@IA6 @E-C1 @C-01 @error
+Scenario: Reject an empty Customer name                                   # classpath:at/technikum/evcharging/features/ec1_get_started.feature:28
+  ■ When a Customer tries to register as "   "
+  ↷ Then the operation is rejected with "Customer name must not be blank"
+  ↷ And 0 Customers are registered
+
+@IA6 @E-C1 @C-01 @edge
+Scenario: Trim a Customer name when registering                   # classpath:at/technikum/evcharging/features/ec1_get_started.feature:34
+  ■ When the following Customers register:
+      | Customer    |
+      | Alex Morgan |
+  ↷ Then Customer "alex morgan" has registered name "Alex Morgan"
+
+@IA6 @E-O1 @O-01
+Scenario: Create a Location                                       # classpath:at/technikum/evcharging/features/eo1_manage_network.feature:9
+  ■ When the Owner creates Location "Vienna Central"
+  ↷ Then Location "Vienna Central" exists without Charging Points
+
+@IA6 @E-O1 @O-01 @error
+Scenario: Reject a duplicate Location name                                        # classpath:at/technikum/evcharging/features/eo1_manage_network.feature:14
+  ■ Given Location "Vienna Central" exists
+  ↷ When the Owner tries to create Location " vienna central "
+  ↷ Then the operation is rejected with "Location already exists: vienna central"
+  ↷ And the EV Charging Network contains 1 Locations
+
+@IA6 @E-O1 @O-01 @error
+Scenario: Reject an empty Location name                                   # classpath:at/technikum/evcharging/features/eo1_manage_network.feature:21
+  ■ When the Owner tries to create Location "   "
+  ↷ Then the operation is rejected with "Location name must not be blank"
+  ↷ And the EV Charging Network contains 0 Locations
+
+@IA6 @E-O1 @O-02
+Scenario: View all ten example Locations and their Charging Points                     # classpath:at/technikum/evcharging/features/eo1_manage_network.feature:27
+  ■ Given the following Locations and Charging Points exist:
+      | Location           | Charging Points |
+      | Vienna Central     | 2               |
+      | Vienna North       | 3               |
+      | Vienna South       | 4               |
+      | Vienna West        | 5               |
+      | Graz Central       | 2               |
+      | Linz Central       | 3               |
+      | Salzburg Central   | 4               |
+      | Innsbruck Central  | 5               |
+      | Klagenfurt Central | 2               |
+      | St Poelten Central | 3               |
+  ↷ When the Owner views all Locations
+  ↷ Then the Location overview contains exactly the listed Locations in creation order
+  ↷ And every listed Location has the specified number of Charging Points
+  ↷ And every listed Location has both AC and DC Charging Points
+  ↷ And all listed Charging Points are Available
+
+@IA6 @E-O1 @O-02 @edge
+Scenario: View an empty EV Charging Network # classpath:at/technikum/evcharging/features/eo1_manage_network.feature:47
+  ■ When the Owner views all Locations
+  ↷ Then the Location overview is empty
+
+@IA6 @E-O1 @O-02 @edge
+Scenario: Viewing Locations does not allow callers to change the managed collection # classpath:at/technikum/evcharging/features/eo1_manage_network.feature:52
+  ■ Given Location "Vienna Central" exists
+  ↷ When the Owner views all Locations
+  ↷ Then the Location overview cannot be modified
+  ↷ And the EV Charging Network contains 1 Locations
+
+@IA6 @E-O1 @O-05
+Scenario Outline: Add an AC or DC Charging Point to a Location                                      # classpath:at/technikum/evcharging/features/eo1_manage_network.feature:66
+  ■ Given Location "Vienna Central" exists
+  ↷ When the Owner adds Charging Point "CP-01" with Charging Mode "AC" to Location "Vienna Central"
+  ↷ Then Charging Point "CP-01" at Location "Vienna Central" has Charging Mode "AC"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" has Operating Status "Available"
+
+@IA6 @E-O1 @O-05
+Scenario Outline: Add an AC or DC Charging Point to a Location                                      # classpath:at/technikum/evcharging/features/eo1_manage_network.feature:67
+  ■ Given Location "Vienna Central" exists
+  ↷ When the Owner adds Charging Point "CP-01" with Charging Mode "DC" to Location "Vienna Central"
+  ↷ Then Charging Point "CP-01" at Location "Vienna Central" has Charging Mode "DC"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" has Operating Status "Available"
+
+@IA6 @E-O1 @O-05 @error
+Scenario: Reject a duplicate Charging Point identifier in the same Location                                   # classpath:at/technikum/evcharging/features/eo1_manage_network.feature:70
+  ■ Given Location "Vienna Central" exists
+  ↷ And Charging Point "CP-01" with Charging Mode "AC" exists at Location "Vienna Central"
+  ↷ When the Owner tries to add Charging Point " cp-01 " with Charging Mode "DC" to Location "Vienna Central"
+  ↷ Then the operation is rejected with "Charging Point already exists: cp-01"
+  ↷ And Location "Vienna Central" contains 1 Charging Points
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" has Charging Mode "AC"
+
+@IA6 @E-O1 @O-05 @edge
+Scenario: Charging Point identifiers are scoped to a Location                                     # classpath:at/technikum/evcharging/features/eo1_manage_network.feature:79
+  ■ Given Location "Vienna Central" exists
+  ↷ And Location "Vienna North" exists
+  ↷ And Charging Point "CP-01" with Charging Mode "AC" exists at Location "Vienna Central"
+  ↷ When the Owner adds Charging Point "CP-01" with Charging Mode "DC" to Location "Vienna North"
+  ↷ Then Charging Point "CP-01" at Location "Vienna Central" has Charging Mode "AC"
+  ↷ And Charging Point "CP-01" at Location "Vienna North" has Charging Mode "DC"
+
+@IA6 @E-O1 @O-05 @error
+Scenario: Reject adding a Charging Point to an unknown Location                                      # classpath:at/technikum/evcharging/features/eo1_manage_network.feature:88
+  ■ When the Owner tries to add Charging Point "CP-01" with Charging Mode "AC" to Location "Unknown"
+  ↷ Then the operation is rejected with "Unknown Location: Unknown"
+  ↷ And the EV Charging Network contains 0 Locations
+
+@IA6 @E-O1 @O-06
+Scenario Outline: Update the Operating Status without changing the Charging Mode             # classpath:at/technikum/evcharging/features/eo1_manage_network.feature:104
+  ■ Given Location "Vienna Central" exists
+  ↷ And Charging Point "CP-01" with Charging Mode "DC" exists at Location "Vienna Central"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" has been set to "Available"
+  ↷ When the Owner sets Charging Point "CP-01" at Location "Vienna Central" to "Occupied"
+  ↷ Then Charging Point "CP-01" at Location "Vienna Central" has Operating Status "Occupied"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" has Charging Mode "DC"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" reports availability "false"
+
+@IA6 @E-O1 @O-06
+Scenario Outline: Update the Operating Status without changing the Charging Mode              # classpath:at/technikum/evcharging/features/eo1_manage_network.feature:105
+  ■ Given Location "Vienna Central" exists
+  ↷ And Charging Point "CP-01" with Charging Mode "DC" exists at Location "Vienna Central"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" has been set to "Occupied"
+  ↷ When the Owner sets Charging Point "CP-01" at Location "Vienna Central" to "Available"
+  ↷ Then Charging Point "CP-01" at Location "Vienna Central" has Operating Status "Available"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" has Charging Mode "DC"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" reports availability "true"
+
+@IA6 @E-O1 @O-06
+Scenario Outline: Update the Operating Status without changing the Charging Mode                 # classpath:at/technikum/evcharging/features/eo1_manage_network.feature:106
+  ■ Given Location "Vienna Central" exists
+  ↷ And Charging Point "CP-01" with Charging Mode "DC" exists at Location "Vienna Central"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" has been set to "Available"
+  ↷ When the Owner sets Charging Point "CP-01" at Location "Vienna Central" to "Out of Order"
+  ↷ Then Charging Point "CP-01" at Location "Vienna Central" has Operating Status "Out of Order"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" has Charging Mode "DC"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" reports availability "false"
+
+@IA6 @E-O1 @O-06
+Scenario Outline: Update the Operating Status without changing the Charging Mode              # classpath:at/technikum/evcharging/features/eo1_manage_network.feature:107
+  ■ Given Location "Vienna Central" exists
+  ↷ And Charging Point "CP-01" with Charging Mode "DC" exists at Location "Vienna Central"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" has been set to "Out of Order"
+  ↷ When the Owner sets Charging Point "CP-01" at Location "Vienna Central" to "Available"
+  ↷ Then Charging Point "CP-01" at Location "Vienna Central" has Operating Status "Available"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" has Charging Mode "DC"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" reports availability "true"
+
+@IA6 @E-O1 @O-06
+Scenario Outline: Update the Operating Status without changing the Charging Mode                 # classpath:at/technikum/evcharging/features/eo1_manage_network.feature:108
+  ■ Given Location "Vienna Central" exists
+  ↷ And Charging Point "CP-01" with Charging Mode "DC" exists at Location "Vienna Central"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" has been set to "Occupied"
+  ↷ When the Owner sets Charging Point "CP-01" at Location "Vienna Central" to "Out of Order"
+  ↷ Then Charging Point "CP-01" at Location "Vienna Central" has Operating Status "Out of Order"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" has Charging Mode "DC"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" reports availability "false"
+
+@IA6 @E-O1 @O-06
+Scenario Outline: Update the Operating Status without changing the Charging Mode             # classpath:at/technikum/evcharging/features/eo1_manage_network.feature:109
+  ■ Given Location "Vienna Central" exists
+  ↷ And Charging Point "CP-01" with Charging Mode "DC" exists at Location "Vienna Central"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" has been set to "Out of Order"
+  ↷ When the Owner sets Charging Point "CP-01" at Location "Vienna Central" to "Occupied"
+  ↷ Then Charging Point "CP-01" at Location "Vienna Central" has Operating Status "Occupied"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" has Charging Mode "DC"
+  ↷ And Charging Point "CP-01" at Location "Vienna Central" reports availability "false"
+
+@IA6 @E-O1 @O-06 @error
+Scenario: Reject a status update for an unknown Charging Point                                      # classpath:at/technikum/evcharging/features/eo1_manage_network.feature:112
+  ■ Given Location "Vienna Central" exists
+  ↷ When the Owner tries to set Charging Point "Unknown" at Location "Vienna Central" to "Occupied"
+  ↷ Then the operation is rejected with "Unknown Charging Point: Unknown"
+  ↷ And Location "Vienna Central" contains 0 Charging Points
+
+@IA6 @E-O4 @O-14
+Scenario: View all five registered Customers                                               # classpath:at/technikum/evcharging/features/eo4_manage_customers.feature:8
+  ■ Given the following Customers are registered:
+      | Customer     |
+      | Alex Morgan  |
+      | Sam Taylor   |
+      | Jamie Lee    |
+      | Robin Parker |
+      | Casey Jordan |
+  ↷ When the Owner views registered Customers
+  ↷ Then the Customer overview contains exactly the listed Customers in registration order
+
+@IA6 @E-O4 @O-14 @edge
+Scenario: View Customers before anyone has registered # classpath:at/technikum/evcharging/features/eo4_manage_customers.feature:20
+  ■ When the Owner views registered Customers
+  ↷ Then the Customer overview is empty
+
+@IA6 @E-O4 @O-14 @edge
+Scenario: Viewing Customers does not allow callers to remove registrations # classpath:at/technikum/evcharging/features/eo4_manage_customers.feature:25
+  ■ Given Customer "Alex Morgan" is registered
+  ↷ When the Owner views registered Customers
+  ↷ Then the Customer overview cannot be modified
+  ↷ And 1 Customers are registered
+[ERROR] Tests run: 25, Failures: 0, Errors: 25, Skipped: 0, Time elapsed: 0.244 s <<< FAILURE! -- in at.technikum.evcharging.RunCucumberTest
+[ERROR] at.technikum.evcharging.RunCucumberTest.Register five Customers with new prepaid Customer Accounts -- Time elapsed: 0.078 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'the following Customers register:' and 2 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("the following Customers register:")
+public void the_following_customers_register(io.cucumber.datatable.DataTable dataTable) {
+    // Write code here that turns the phrase above into concrete actions
+    // For automatic transformation, change DataTable to one of
+    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+    //
+    // For other transformations you can register a DataTableType.
+    throw new io.cucumber.java.PendingException();
+}
+@Then("exactly those {int} Customers are registered")
+public void exactly_those_customers_are_registered(Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("every new Customer Account has a Balance of {string}")
+public void every_new_customer_account_has_a_balance_of(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.the following Customers register:(classpath:at/technikum/evcharging/features/ec1_get_started.feature:10)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Reject a duplicate Customer name -- Time elapsed: 0.006 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'Customer "Alex Morgan" is registered' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Customer {string} is registered")
+public void customer_is_registered(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("a Customer tries to register as {string}")
+public void a_customer_tries_to_register_as(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the operation is rejected with {string}")
+public void the_operation_is_rejected_with(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("{int} Customers are registered")
+public void customers_are_registered(Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.Customer "Alex Morgan" is registered(classpath:at/technikum/evcharging/features/ec1_get_started.feature:22)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Reject an empty Customer name -- Time elapsed: 0.005 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'a Customer tries to register as "   "' and 2 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("a Customer tries to register as {string}")
+public void a_customer_tries_to_register_as(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the operation is rejected with {string}")
+public void the_operation_is_rejected_with(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("{int} Customers are registered")
+public void customers_are_registered(Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.a Customer tries to register as "   "(classpath:at/technikum/evcharging/features/ec1_get_started.feature:29)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Trim a Customer name when registering -- Time elapsed: 0.003 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'the following Customers register:' and 1 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("the following Customers register:")
+public void the_following_customers_register(io.cucumber.datatable.DataTable dataTable) {
+    // Write code here that turns the phrase above into concrete actions
+    // For automatic transformation, change DataTable to one of
+    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+    //
+    // For other transformations you can register a DataTableType.
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Customer {string} has registered name {string}")
+public void customer_has_registered_name(String string, String string2) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.the following Customers register:(classpath:at/technikum/evcharging/features/ec1_get_started.feature:35)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Create a Location -- Time elapsed: 0.003 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'the Owner creates Location "Vienna Central"' and 1 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("the Owner creates Location {string}")
+public void the_owner_creates_location(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Location {string} exists without Charging Points")
+public void location_exists_without_charging_points(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.the Owner creates Location "Vienna Central"(classpath:at/technikum/evcharging/features/eo1_manage_network.feature:10)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Reject a duplicate Location name -- Time elapsed: 0.004 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'Location "Vienna Central" exists' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner tries to create Location {string}")
+public void the_owner_tries_to_create_location(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the operation is rejected with {string}")
+public void the_operation_is_rejected_with(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the EV Charging Network contains {int} Locations")
+public void the_ev_charging_network_contains_locations(Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.Location "Vienna Central" exists(classpath:at/technikum/evcharging/features/eo1_manage_network.feature:15)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Reject an empty Location name -- Time elapsed: 0.003 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'the Owner tries to create Location "   "' and 2 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("the Owner tries to create Location {string}")
+public void the_owner_tries_to_create_location(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the operation is rejected with {string}")
+public void the_operation_is_rejected_with(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the EV Charging Network contains {int} Locations")
+public void the_ev_charging_network_contains_locations(Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.the Owner tries to create Location "   "(classpath:at/technikum/evcharging/features/eo1_manage_network.feature:22)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.View all ten example Locations and their Charging Points -- Time elapsed: 0.005 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'the following Locations and Charging Points exist:' and 5 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("the following Locations and Charging Points exist:")
+public void the_following_locations_and_charging_points_exist(io.cucumber.datatable.DataTable dataTable) {
+    // Write code here that turns the phrase above into concrete actions
+    // For automatic transformation, change DataTable to one of
+    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+    //
+    // For other transformations you can register a DataTableType.
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner views all Locations")
+public void the_owner_views_all_locations() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the Location overview contains exactly the listed Locations in creation order")
+public void the_location_overview_contains_exactly_the_listed_locations_in_creation_order() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("every listed Location has the specified number of Charging Points")
+public void every_listed_location_has_the_specified_number_of_charging_points() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("every listed Location has both AC and DC Charging Points")
+public void every_listed_location_has_both_ac_and_dc_charging_points() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("all listed Charging Points are Available")
+public void all_listed_charging_points_are_available() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.the following Locations and Charging Points exist:(classpath:at/technikum/evcharging/features/eo1_manage_network.feature:28)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.View an empty EV Charging Network -- Time elapsed: 0.003 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'the Owner views all Locations' and 1 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("the Owner views all Locations")
+public void the_owner_views_all_locations() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the Location overview is empty")
+public void the_location_overview_is_empty() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.the Owner views all Locations(classpath:at/technikum/evcharging/features/eo1_manage_network.feature:48)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Viewing Locations does not allow callers to change the managed collection -- Time elapsed: 0.003 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'Location "Vienna Central" exists' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner views all Locations")
+public void the_owner_views_all_locations() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the Location overview cannot be modified")
+public void the_location_overview_cannot_be_modified() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the EV Charging Network contains {int} Locations")
+public void the_ev_charging_network_contains_locations(Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.Location "Vienna Central" exists(classpath:at/technikum/evcharging/features/eo1_manage_network.feature:53)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Example #1.1 -- Time elapsed: 0.004 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'Location "Vienna Central" exists' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner adds Charging Point {string} with Charging Mode {string} to Location {string}")
+public void the_owner_adds_charging_point_with_charging_mode_to_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Operating Status {string}")
+public void charging_point_at_location_has_operating_status(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.Location "Vienna Central" exists(classpath:at/technikum/evcharging/features/eo1_manage_network.feature:60)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Example #1.2 -- Time elapsed: 0.004 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'Location "Vienna Central" exists' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner adds Charging Point {string} with Charging Mode {string} to Location {string}")
+public void the_owner_adds_charging_point_with_charging_mode_to_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Operating Status {string}")
+public void charging_point_at_location_has_operating_status(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.Location "Vienna Central" exists(classpath:at/technikum/evcharging/features/eo1_manage_network.feature:60)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Reject a duplicate Charging Point identifier in the same Location -- Time elapsed: 0.007 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'Location "Vienna Central" exists' and 5 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} with Charging Mode {string} exists at Location {string}")
+public void charging_point_with_charging_mode_exists_at_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner tries to add Charging Point {string} with Charging Mode {string} to Location {string}")
+public void the_owner_tries_to_add_charging_point_with_charging_mode_to_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the operation is rejected with {string}")
+public void the_operation_is_rejected_with(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Location {string} contains {int} Charging Points")
+public void location_contains_charging_points(String string, Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.Location "Vienna Central" exists(classpath:at/technikum/evcharging/features/eo1_manage_network.feature:71)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Charging Point identifiers are scoped to a Location -- Time elapsed: 0.005 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'Location "Vienna Central" exists' and 5 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} with Charging Mode {string} exists at Location {string}")
+public void charging_point_with_charging_mode_exists_at_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner adds Charging Point {string} with Charging Mode {string} to Location {string}")
+public void the_owner_adds_charging_point_with_charging_mode_to_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.Location "Vienna Central" exists(classpath:at/technikum/evcharging/features/eo1_manage_network.feature:80)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Reject adding a Charging Point to an unknown Location -- Time elapsed: 0.002 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'the Owner tries to add Charging Point "CP-01" with Charging Mode "AC" to Location "Unknown"' and 2 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("the Owner tries to add Charging Point {string} with Charging Mode {string} to Location {string}")
+public void the_owner_tries_to_add_charging_point_with_charging_mode_to_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the operation is rejected with {string}")
+public void the_operation_is_rejected_with(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the EV Charging Network contains {int} Locations")
+public void the_ev_charging_network_contains_locations(Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.the Owner tries to add Charging Point "CP-01" with Charging Mode "AC" to Location "Unknown"(classpath:at/technikum/evcharging/features/eo1_manage_network.feature:89)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Example #1.1 -- Time elapsed: 0.006 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'Location "Vienna Central" exists' and 6 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} with Charging Mode {string} exists at Location {string}")
+public void charging_point_with_charging_mode_exists_at_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} at Location {string} has been set to {string}")
+public void charging_point_at_location_has_been_set_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner sets Charging Point {string} at Location {string} to {string}")
+public void the_owner_sets_charging_point_at_location_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Operating Status {string}")
+public void charging_point_at_location_has_operating_status(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} reports availability {string}")
+public void charging_point_at_location_reports_availability(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.Location "Vienna Central" exists(classpath:at/technikum/evcharging/features/eo1_manage_network.feature:95)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Example #1.2 -- Time elapsed: 0.008 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'Location "Vienna Central" exists' and 6 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} with Charging Mode {string} exists at Location {string}")
+public void charging_point_with_charging_mode_exists_at_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} at Location {string} has been set to {string}")
+public void charging_point_at_location_has_been_set_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner sets Charging Point {string} at Location {string} to {string}")
+public void the_owner_sets_charging_point_at_location_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Operating Status {string}")
+public void charging_point_at_location_has_operating_status(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} reports availability {string}")
+public void charging_point_at_location_reports_availability(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.Location "Vienna Central" exists(classpath:at/technikum/evcharging/features/eo1_manage_network.feature:95)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Example #1.3 -- Time elapsed: 0.005 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'Location "Vienna Central" exists' and 6 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} with Charging Mode {string} exists at Location {string}")
+public void charging_point_with_charging_mode_exists_at_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} at Location {string} has been set to {string}")
+public void charging_point_at_location_has_been_set_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner sets Charging Point {string} at Location {string} to {string}")
+public void the_owner_sets_charging_point_at_location_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Operating Status {string}")
+public void charging_point_at_location_has_operating_status(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} reports availability {string}")
+public void charging_point_at_location_reports_availability(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.Location "Vienna Central" exists(classpath:at/technikum/evcharging/features/eo1_manage_network.feature:95)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Example #1.4 -- Time elapsed: 0.004 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'Location "Vienna Central" exists' and 6 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} with Charging Mode {string} exists at Location {string}")
+public void charging_point_with_charging_mode_exists_at_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} at Location {string} has been set to {string}")
+public void charging_point_at_location_has_been_set_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner sets Charging Point {string} at Location {string} to {string}")
+public void the_owner_sets_charging_point_at_location_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Operating Status {string}")
+public void charging_point_at_location_has_operating_status(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} reports availability {string}")
+public void charging_point_at_location_reports_availability(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.Location "Vienna Central" exists(classpath:at/technikum/evcharging/features/eo1_manage_network.feature:95)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Example #1.5 -- Time elapsed: 0.004 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'Location "Vienna Central" exists' and 6 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} with Charging Mode {string} exists at Location {string}")
+public void charging_point_with_charging_mode_exists_at_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} at Location {string} has been set to {string}")
+public void charging_point_at_location_has_been_set_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner sets Charging Point {string} at Location {string} to {string}")
+public void the_owner_sets_charging_point_at_location_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Operating Status {string}")
+public void charging_point_at_location_has_operating_status(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} reports availability {string}")
+public void charging_point_at_location_reports_availability(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.Location "Vienna Central" exists(classpath:at/technikum/evcharging/features/eo1_manage_network.feature:95)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Example #1.6 -- Time elapsed: 0.004 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'Location "Vienna Central" exists' and 6 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} with Charging Mode {string} exists at Location {string}")
+public void charging_point_with_charging_mode_exists_at_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} at Location {string} has been set to {string}")
+public void charging_point_at_location_has_been_set_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner sets Charging Point {string} at Location {string} to {string}")
+public void the_owner_sets_charging_point_at_location_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Operating Status {string}")
+public void charging_point_at_location_has_operating_status(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} reports availability {string}")
+public void charging_point_at_location_reports_availability(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.Location "Vienna Central" exists(classpath:at/technikum/evcharging/features/eo1_manage_network.feature:95)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Reject a status update for an unknown Charging Point -- Time elapsed: 0.002 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'Location "Vienna Central" exists' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner tries to set Charging Point {string} at Location {string} to {string}")
+public void the_owner_tries_to_set_charging_point_at_location_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the operation is rejected with {string}")
+public void the_operation_is_rejected_with(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Location {string} contains {int} Charging Points")
+public void location_contains_charging_points(String string, Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.Location "Vienna Central" exists(classpath:at/technikum/evcharging/features/eo1_manage_network.feature:113)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.View all five registered Customers -- Time elapsed: 0.003 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'the following Customers are registered:' and 2 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("the following Customers are registered:")
+public void the_following_customers_are_registered(io.cucumber.datatable.DataTable dataTable) {
+    // Write code here that turns the phrase above into concrete actions
+    // For automatic transformation, change DataTable to one of
+    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+    //
+    // For other transformations you can register a DataTableType.
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner views registered Customers")
+public void the_owner_views_registered_customers() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the Customer overview contains exactly the listed Customers in registration order")
+public void the_customer_overview_contains_exactly_the_listed_customers_in_registration_order() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.the following Customers are registered:(classpath:at/technikum/evcharging/features/eo4_manage_customers.feature:9)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.View Customers before anyone has registered -- Time elapsed: 0.001 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'the Owner views registered Customers' and 1 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("the Owner views registered Customers")
+public void the_owner_views_registered_customers() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the Customer overview is empty")
+public void the_customer_overview_is_empty() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.the Owner views registered Customers(classpath:at/technikum/evcharging/features/eo4_manage_customers.feature:21)
+
+[ERROR] at.technikum.evcharging.RunCucumberTest.Viewing Customers does not allow callers to remove registrations -- Time elapsed: 0.002 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException:
+The step 'Customer "Alex Morgan" is registered' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Customer {string} is registered")
+public void customer_is_registered(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner views registered Customers")
+public void the_owner_views_registered_customers() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the Customer overview cannot be modified")
+public void the_customer_overview_cannot_be_modified() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("{int} Customers are registered")
+public void customers_are_registered(Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ✽.Customer "Alex Morgan" is registered(classpath:at/technikum/evcharging/features/eo4_manage_customers.feature:26)
+
+[INFO]
+[INFO] Results:
+[INFO]
+[ERROR] Errors:
+[ERROR]   RunCucumberTest.Charging Point identifiers are scoped to a Location » UndefinedStep The step 'Location "Vienna Central" exists' and 5 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} with Charging Mode {string} exists at Location {string}")
+public void charging_point_with_charging_mode_exists_at_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner adds Charging Point {string} with Charging Mode {string} to Location {string}")
+public void the_owner_adds_charging_point_with_charging_mode_to_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Create a Location » UndefinedStep The step 'the Owner creates Location "Vienna Central"' and 1 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("the Owner creates Location {string}")
+public void the_owner_creates_location(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Location {string} exists without Charging Points")
+public void location_exists_without_charging_points(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Example #1.1 » UndefinedStep The step 'Location "Vienna Central" exists' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner adds Charging Point {string} with Charging Mode {string} to Location {string}")
+public void the_owner_adds_charging_point_with_charging_mode_to_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Operating Status {string}")
+public void charging_point_at_location_has_operating_status(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Example #1.1 » UndefinedStep The step 'Location "Vienna Central" exists' and 6 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} with Charging Mode {string} exists at Location {string}")
+public void charging_point_with_charging_mode_exists_at_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} at Location {string} has been set to {string}")
+public void charging_point_at_location_has_been_set_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner sets Charging Point {string} at Location {string} to {string}")
+public void the_owner_sets_charging_point_at_location_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Operating Status {string}")
+public void charging_point_at_location_has_operating_status(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} reports availability {string}")
+public void charging_point_at_location_reports_availability(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Example #1.2 » UndefinedStep The step 'Location "Vienna Central" exists' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner adds Charging Point {string} with Charging Mode {string} to Location {string}")
+public void the_owner_adds_charging_point_with_charging_mode_to_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Operating Status {string}")
+public void charging_point_at_location_has_operating_status(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Example #1.2 » UndefinedStep The step 'Location "Vienna Central" exists' and 6 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} with Charging Mode {string} exists at Location {string}")
+public void charging_point_with_charging_mode_exists_at_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} at Location {string} has been set to {string}")
+public void charging_point_at_location_has_been_set_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner sets Charging Point {string} at Location {string} to {string}")
+public void the_owner_sets_charging_point_at_location_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Operating Status {string}")
+public void charging_point_at_location_has_operating_status(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} reports availability {string}")
+public void charging_point_at_location_reports_availability(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Example #1.3 » UndefinedStep The step 'Location "Vienna Central" exists' and 6 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} with Charging Mode {string} exists at Location {string}")
+public void charging_point_with_charging_mode_exists_at_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} at Location {string} has been set to {string}")
+public void charging_point_at_location_has_been_set_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner sets Charging Point {string} at Location {string} to {string}")
+public void the_owner_sets_charging_point_at_location_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Operating Status {string}")
+public void charging_point_at_location_has_operating_status(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} reports availability {string}")
+public void charging_point_at_location_reports_availability(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Example #1.4 » UndefinedStep The step 'Location "Vienna Central" exists' and 6 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} with Charging Mode {string} exists at Location {string}")
+public void charging_point_with_charging_mode_exists_at_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} at Location {string} has been set to {string}")
+public void charging_point_at_location_has_been_set_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner sets Charging Point {string} at Location {string} to {string}")
+public void the_owner_sets_charging_point_at_location_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Operating Status {string}")
+public void charging_point_at_location_has_operating_status(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} reports availability {string}")
+public void charging_point_at_location_reports_availability(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Example #1.5 » UndefinedStep The step 'Location "Vienna Central" exists' and 6 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} with Charging Mode {string} exists at Location {string}")
+public void charging_point_with_charging_mode_exists_at_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} at Location {string} has been set to {string}")
+public void charging_point_at_location_has_been_set_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner sets Charging Point {string} at Location {string} to {string}")
+public void the_owner_sets_charging_point_at_location_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Operating Status {string}")
+public void charging_point_at_location_has_operating_status(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} reports availability {string}")
+public void charging_point_at_location_reports_availability(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Example #1.6 » UndefinedStep The step 'Location "Vienna Central" exists' and 6 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} with Charging Mode {string} exists at Location {string}")
+public void charging_point_with_charging_mode_exists_at_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} at Location {string} has been set to {string}")
+public void charging_point_at_location_has_been_set_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner sets Charging Point {string} at Location {string} to {string}")
+public void the_owner_sets_charging_point_at_location_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Operating Status {string}")
+public void charging_point_at_location_has_operating_status(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} reports availability {string}")
+public void charging_point_at_location_reports_availability(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Register five Customers with new prepaid Customer Accounts » UndefinedStep The step 'the following Customers register:' and 2 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("the following Customers register:")
+public void the_following_customers_register(io.cucumber.datatable.DataTable dataTable) {
+    // Write code here that turns the phrase above into concrete actions
+    // For automatic transformation, change DataTable to one of
+    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+    //
+    // For other transformations you can register a DataTableType.
+    throw new io.cucumber.java.PendingException();
+}
+@Then("exactly those {int} Customers are registered")
+public void exactly_those_customers_are_registered(Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("every new Customer Account has a Balance of {string}")
+public void every_new_customer_account_has_a_balance_of(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Reject a duplicate Charging Point identifier in the same Location » UndefinedStep The step 'Location "Vienna Central" exists' and 5 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("Charging Point {string} with Charging Mode {string} exists at Location {string}")
+public void charging_point_with_charging_mode_exists_at_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner tries to add Charging Point {string} with Charging Mode {string} to Location {string}")
+public void the_owner_tries_to_add_charging_point_with_charging_mode_to_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the operation is rejected with {string}")
+public void the_operation_is_rejected_with(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Location {string} contains {int} Charging Points")
+public void location_contains_charging_points(String string, Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Charging Point {string} at Location {string} has Charging Mode {string}")
+public void charging_point_at_location_has_charging_mode(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Reject a duplicate Customer name » UndefinedStep The step 'Customer "Alex Morgan" is registered' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Customer {string} is registered")
+public void customer_is_registered(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("a Customer tries to register as {string}")
+public void a_customer_tries_to_register_as(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the operation is rejected with {string}")
+public void the_operation_is_rejected_with(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("{int} Customers are registered")
+public void customers_are_registered(Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Reject a duplicate Location name » UndefinedStep The step 'Location "Vienna Central" exists' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner tries to create Location {string}")
+public void the_owner_tries_to_create_location(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the operation is rejected with {string}")
+public void the_operation_is_rejected_with(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the EV Charging Network contains {int} Locations")
+public void the_ev_charging_network_contains_locations(Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Reject a status update for an unknown Charging Point » UndefinedStep The step 'Location "Vienna Central" exists' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner tries to set Charging Point {string} at Location {string} to {string}")
+public void the_owner_tries_to_set_charging_point_at_location_to(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the operation is rejected with {string}")
+public void the_operation_is_rejected_with(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Location {string} contains {int} Charging Points")
+public void location_contains_charging_points(String string, Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Reject adding a Charging Point to an unknown Location » UndefinedStep The step 'the Owner tries to add Charging Point "CP-01" with Charging Mode "AC" to Location "Unknown"' and 2 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("the Owner tries to add Charging Point {string} with Charging Mode {string} to Location {string}")
+public void the_owner_tries_to_add_charging_point_with_charging_mode_to_location(String string, String string2, String string3) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the operation is rejected with {string}")
+public void the_operation_is_rejected_with(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the EV Charging Network contains {int} Locations")
+public void the_ev_charging_network_contains_locations(Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Reject an empty Customer name » UndefinedStep The step 'a Customer tries to register as "   "' and 2 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("a Customer tries to register as {string}")
+public void a_customer_tries_to_register_as(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the operation is rejected with {string}")
+public void the_operation_is_rejected_with(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("{int} Customers are registered")
+public void customers_are_registered(Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Reject an empty Location name » UndefinedStep The step 'the Owner tries to create Location "   "' and 2 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("the Owner tries to create Location {string}")
+public void the_owner_tries_to_create_location(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the operation is rejected with {string}")
+public void the_operation_is_rejected_with(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the EV Charging Network contains {int} Locations")
+public void the_ev_charging_network_contains_locations(Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Trim a Customer name when registering » UndefinedStep The step 'the following Customers register:' and 1 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("the following Customers register:")
+public void the_following_customers_register(io.cucumber.datatable.DataTable dataTable) {
+    // Write code here that turns the phrase above into concrete actions
+    // For automatic transformation, change DataTable to one of
+    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+    //
+    // For other transformations you can register a DataTableType.
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Customer {string} has registered name {string}")
+public void customer_has_registered_name(String string, String string2) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.View Customers before anyone has registered » UndefinedStep The step 'the Owner views registered Customers' and 1 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("the Owner views registered Customers")
+public void the_owner_views_registered_customers() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the Customer overview is empty")
+public void the_customer_overview_is_empty() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.View all five registered Customers » UndefinedStep The step 'the following Customers are registered:' and 2 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("the following Customers are registered:")
+public void the_following_customers_are_registered(io.cucumber.datatable.DataTable dataTable) {
+    // Write code here that turns the phrase above into concrete actions
+    // For automatic transformation, change DataTable to one of
+    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+    //
+    // For other transformations you can register a DataTableType.
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner views registered Customers")
+public void the_owner_views_registered_customers() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the Customer overview contains exactly the listed Customers in registration order")
+public void the_customer_overview_contains_exactly_the_listed_customers_in_registration_order() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.View all ten example Locations and their Charging Points » UndefinedStep The step 'the following Locations and Charging Points exist:' and 5 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("the following Locations and Charging Points exist:")
+public void the_following_locations_and_charging_points_exist(io.cucumber.datatable.DataTable dataTable) {
+    // Write code here that turns the phrase above into concrete actions
+    // For automatic transformation, change DataTable to one of
+    // E, List<E>, List<List<E>>, List<Map<K,V>>, Map<K,V> or
+    // Map<K, List<V>>. E,K,V must be a String, Integer, Float,
+    // Double, Byte, Short, Long, BigInteger or BigDecimal.
+    //
+    // For other transformations you can register a DataTableType.
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner views all Locations")
+public void the_owner_views_all_locations() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the Location overview contains exactly the listed Locations in creation order")
+public void the_location_overview_contains_exactly_the_listed_locations_in_creation_order() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("every listed Location has the specified number of Charging Points")
+public void every_listed_location_has_the_specified_number_of_charging_points() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("every listed Location has both AC and DC Charging Points")
+public void every_listed_location_has_both_ac_and_dc_charging_points() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("all listed Charging Points are Available")
+public void all_listed_charging_points_are_available() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.View an empty EV Charging Network » UndefinedStep The step 'the Owner views all Locations' and 1 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("the Owner views all Locations")
+public void the_owner_views_all_locations() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the Location overview is empty")
+public void the_location_overview_is_empty() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Viewing Customers does not allow callers to remove registrations » UndefinedStep The step 'Customer "Alex Morgan" is registered' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Customer {string} is registered")
+public void customer_is_registered(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner views registered Customers")
+public void the_owner_views_registered_customers() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the Customer overview cannot be modified")
+public void the_customer_overview_cannot_be_modified() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("{int} Customers are registered")
+public void customers_are_registered(Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   RunCucumberTest.Viewing Locations does not allow callers to change the managed collection » UndefinedStep The step 'Location "Vienna Central" exists' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("Location {string} exists")
+public void location_exists(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the Owner views all Locations")
+public void the_owner_views_all_locations() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the Location overview cannot be modified")
+public void the_location_overview_cannot_be_modified() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the EV Charging Network contains {int} Locations")
+public void the_ev_charging_network_contains_locations(Integer int1) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[INFO]
+[ERROR] Tests run: 25, Failures: 0, Errors: 25, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.791 s
+[INFO] Finished at: 2026-12-06T08:44:14+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project ev-charging-network:
+[ERROR]
+[ERROR] See /Users/manuelwagner/Documents/Codex/2026-12-06/erledig/work/project/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR]
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR]
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

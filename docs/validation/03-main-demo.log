@@ -1,0 +1,78 @@
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ------------------< at.technikum:ev-charging-network >------------------
+[INFO] Building EV Charging Network 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.4.0:resources (default-resources) @ ev-charging-network ---
+[INFO] skip non existing resourceDirectory /Users/manuelwagner/Documents/Codex/2026-12-06/erledig/work/project/src/main/resources
+[INFO]
+[INFO] --- compiler:3.16.0:compile (default-compile) @ ev-charging-network ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- exec:3.7.0:java (default-cli) @ ev-charging-network ---
+EV Charging Network - Group 4 - IA6 static MVP
+O-01 / O-05: Created 10 Locations, each with 2 to 5 Charging Points.
+O-02: Location overview
+Vienna Central (2 Charging Points)
+  CP-01 | AC | Available
+  CP-02 | DC | Available
+Vienna North (3 Charging Points)
+  CP-01 | AC | Available
+  CP-02 | DC | Available
+  CP-03 | AC | Available
+Vienna South (4 Charging Points)
+  CP-01 | AC | Available
+  CP-02 | DC | Available
+  CP-03 | AC | Available
+  CP-04 | DC | Available
+Vienna West (5 Charging Points)
+  CP-01 | AC | Available
+  CP-02 | DC | Available
+  CP-03 | AC | Available
+  CP-04 | DC | Available
+  CP-05 | AC | Available
+Graz Central (2 Charging Points)
+  CP-01 | AC | Available
+  CP-02 | DC | Available
+Linz Central (3 Charging Points)
+  CP-01 | AC | Available
+  CP-02 | DC | Available
+  CP-03 | AC | Available
+Salzburg Central (4 Charging Points)
+  CP-01 | AC | Available
+  CP-02 | DC | Available
+  CP-03 | AC | Available
+  CP-04 | DC | Available
+Innsbruck Central (5 Charging Points)
+  CP-01 | AC | Available
+  CP-02 | DC | Available
+  CP-03 | AC | Available
+  CP-04 | DC | Available
+  CP-05 | AC | Available
+Klagenfurt Central (2 Charging Points)
+  CP-01 | AC | Available
+  CP-02 | DC | Available
+St Poelten Central (3 Charging Points)
+  CP-01 | AC | Available
+  CP-02 | DC | Available
+  CP-03 | AC | Available
+O-06: Status changes for Vienna Central / CP-01 (AC)
+  Occupied | available=false
+  Out of Order | available=false
+  Available | available=true
+C-01 / O-14: Five registered Customers with new prepaid Customer Accounts
+  Alex Morgan | Balance EUR 0.00
+  Sam Taylor | Balance EUR 0.00
+  Jamie Lee | Balance EUR 0.00
+  Robin Parker | Balance EUR 0.00
+  Casey Jordan | Balance EUR 0.00
+Duplicate safeguard: Location already exists: Vienna Central
+Pricing, Top-ups, Charging Sessions and Ledger follow in IA7.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.508 s
+[INFO] Finished at: 2026-12-06T08:49:53+01:00
+[INFO] ------------------------------------------------------------------------

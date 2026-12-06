@@ -11,10 +11,9 @@ import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
 /**
  * Runs all feature files (one per Epic) in src/test/resources/at/technikum/evcharging/features.
  *
- * <p>{@code failIfNoTests = false} keeps the build green while the feature files
- * do not contain Scenarios yet.</p>
+ * <p>The suite fails if no acceptance scenarios are discovered.</p>
  */
-@Suite(failIfNoTests = false)
+@Suite
 @IncludeEngines("cucumber")
 @SelectPackages("at.technikum.evcharging.features")
 @ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "at.technikum.evcharging.steps")

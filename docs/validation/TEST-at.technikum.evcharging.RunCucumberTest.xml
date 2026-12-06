@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="at.technikum.evcharging.RunCucumberTest" time="0.461" tests="25" errors="0" skipped="0" failures="0" flakes="0">
+  <properties>
+    <property name="java.specification.version" value="27"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/Users/manuelwagner/Documents/Codex/2026-12-06/erledig/work/project/target/test-classes:/Users/manuelwagner/Documents/Codex/2026-12-06/erledig/work/project/target/classes:/Users/manuelwagner/.m2/repository/io/cucumber/cucumber-java/8.1.0/cucumber-java-8.1.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/cucumber-core/8.1.0/cucumber-core-8.1.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/cucumber-gherkin/8.1.0/cucumber-gherkin-8.1.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/cucumber-gherkin-messages/8.1.0/cucumber-gherkin-messages-8.1.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/gherkin/43.0.0/gherkin-43.0.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/messages/35.0.0/messages-35.0.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/messages-ndjson/0.6.0/messages-ndjson-0.6.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/pretty-formatter/4.3.0/pretty-formatter-4.3.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/query/16.4.0/query-16.4.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/teamcity-formatter/0.5.0/teamcity-formatter-0.5.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/testng-xml-formatter/0.11.0/testng-xml-formatter-0.11.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/usage-formatter/0.4.0/usage-formatter-0.4.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/tag-expressions/11.2.0/tag-expressions-11.2.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/cucumber-expressions/20.2.0/cucumber-expressions-20.2.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/cucumber-json-formatter/0.5.0/cucumber-json-formatter-0.5.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/datatable/8.1.0/datatable-8.1.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/cucumber-plugin/8.1.0/cucumber-plugin-8.1.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/docstring/8.1.0/docstring-8.1.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/html-formatter/24.4.0/html-formatter-24.4.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/junit-xml-formatter/0.17.0/junit-xml-formatter-0.17.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/ci-environment/15.1.0/ci-environment-15.1.0.jar:/Users/manuelwagner/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:/Users/manuelwagner/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/manuelwagner/.m2/repository/io/cucumber/cucumber-junit-platform-engine/8.1.0/cucumber-junit-platform-engine-8.1.0.jar:/Users/manuelwagner/.m2/repository/org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.jar:/Users/manuelwagner/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/manuelwagner/.m2/repository/org/junit/platform/junit-platform-commons/6.1.3/junit-platform-commons-6.1.3.jar:/Users/manuelwagner/.m2/repository/org/junit/platform/junit-platform-suite/6.1.3/junit-platform-suite-6.1.3.jar:/Users/manuelwagner/.m2/repository/org/junit/platform/junit-platform-suite-api/6.1.3/junit-platform-suite-api-6.1.3.jar:/Users/manuelwagner/.m2/repository/org/junit/platform/junit-platform-suite-engine/6.1.3/junit-platform-suite-engine-6.1.3.jar:/Users/manuelwagner/.m2/repository/org/junit/platform/junit-platform-launcher/6.1.3/junit-platform-launcher-6.1.3.jar:/Users/manuelwagner/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar:/Users/manuelwagner/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar:/Users/manuelwagner/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar:/Users/manuelwagner/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="os.name" value="Mac OS X"/>
+    <property name="java.vm.specification.version" value="27"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="AT"/>
+    <property name="sun.boot.library.path" value="/Users/manuelwagner/Library/Java/JavaVirtualMachines/jdk-27.0.1.1.jdk/Contents/Home/lib"/>
+    <property name="sun.java.command" value="/Users/manuelwagner/Documents/Codex/2026-12-06/erledig/work/project/target/surefire/surefirebooter-20261206084718363_3.jar /Users/manuelwagner/Documents/Codex/2026-12-06/erledig/work/project/target/surefire 2026-12-06T08-47-18_303-jvmRun1 surefire-20261206084718363_1tmp surefire_0-20261206084718363_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/Users/manuelwagner/Documents/Codex/2026-12-06/erledig/work/project/target/test-classes:/Users/manuelwagner/Documents/Codex/2026-12-06/erledig/work/project/target/classes:/Users/manuelwagner/.m2/repository/io/cucumber/cucumber-java/8.1.0/cucumber-java-8.1.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/cucumber-core/8.1.0/cucumber-core-8.1.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/cucumber-gherkin/8.1.0/cucumber-gherkin-8.1.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/cucumber-gherkin-messages/8.1.0/cucumber-gherkin-messages-8.1.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/gherkin/43.0.0/gherkin-43.0.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/messages/35.0.0/messages-35.0.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/messages-ndjson/0.6.0/messages-ndjson-0.6.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/pretty-formatter/4.3.0/pretty-formatter-4.3.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/query/16.4.0/query-16.4.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/teamcity-formatter/0.5.0/teamcity-formatter-0.5.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/testng-xml-formatter/0.11.0/testng-xml-formatter-0.11.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/usage-formatter/0.4.0/usage-formatter-0.4.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/tag-expressions/11.2.0/tag-expressions-11.2.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/cucumber-expressions/20.2.0/cucumber-expressions-20.2.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/cucumber-json-formatter/0.5.0/cucumber-json-formatter-0.5.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/datatable/8.1.0/datatable-8.1.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/cucumber-plugin/8.1.0/cucumber-plugin-8.1.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/docstring/8.1.0/docstring-8.1.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/html-formatter/24.4.0/html-formatter-24.4.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/junit-xml-formatter/0.17.0/junit-xml-formatter-0.17.0.jar:/Users/manuelwagner/.m2/repository/io/cucumber/ci-environment/15.1.0/ci-environment-15.1.0.jar:/Users/manuelwagner/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:/Users/manuelwagner/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/manuelwagner/.m2/repository/io/cucumber/cucumber-junit-platform-engine/8.1.0/cucumber-junit-platform-engine-8.1.0.jar:/Users/manuelwagner/.m2/repository/org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.jar:/Users/manuelwagner/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/manuelwagner/.m2/repository/org/junit/platform/junit-platform-commons/6.1.3/junit-platform-commons-6.1.3.jar:/Users/manuelwagner/.m2/repository/org/junit/platform/junit-platform-suite/6.1.3/junit-platform-suite-6.1.3.jar:/Users/manuelwagner/.m2/repository/org/junit/platform/junit-platform-suite-api/6.1.3/junit-platform-suite-api-6.1.3.jar:/Users/manuelwagner/.m2/repository/org/junit/platform/junit-platform-suite-engine/6.1.3/junit-platform-suite-engine-6.1.3.jar:/Users/manuelwagner/.m2/repository/org/junit/platform/junit-platform-launcher/6.1.3/junit-platform-launcher-6.1.3.jar:/Users/manuelwagner/.m2/repository/org/junit/jupiter/junit-jupiter/6.1.3/junit-jupiter-6.1.3.jar:/Users/manuelwagner/.m2/repository/org/junit/jupiter/junit-jupiter-api/6.1.3/junit-jupiter-api-6.1.3.jar:/Users/manuelwagner/.m2/repository/org/junit/jupiter/junit-jupiter-params/6.1.3/junit-jupiter-params-6.1.3.jar:/Users/manuelwagner/.m2/repository/org/junit/jupiter/junit-jupiter-engine/6.1.3/junit-jupiter-engine-6.1.3.jar"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/Users/manuelwagner"/>
+    <property name="user.language" value="de"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="/Users/manuelwagner/Library/Java/JavaVirtualMachines/jdk-27.0.1.1.jdk/Contents/Home"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/Users/manuelwagner/Documents/Codex/2026-12-06/erledig/work/project"/>
+    <property name="java.vm.compressedOopsMode" value="Non-zero disjoint base"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="apple.awt.application.name" value="ForkedBooter"/>
+    <property name="surefire.real.class.path" value="/Users/manuelwagner/Documents/Codex/2026-12-06/erledig/work/project/target/surefire/surefirebooter-20261206084718363_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="27.0.1.1+4-22"/>
+    <property name="user.name" value="manuelwagner"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="27.0.1"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="localRepository" value="/Users/manuelwagner/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="/var/folders/z7/gl85dlt531ddvggtrqkgbctc0000gn/T/"/>
+    <property name="java.version" value="27.0.1.1"/>
+    <property name="user.dir" value="/Users/manuelwagner/Documents/Codex/2026-12-06/erledig/work/project"/>
+    <property name="os.arch" value="aarch64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/Users/manuelwagner/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="27.0.1.1+4-22"/>
+    <property name="stdin.encoding" value="UTF-8"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeBig"/>
+    <property name="maven.repo.local" value="/Users/manuelwagner/.m2/repository"/>
+    <property name="java.class.version" value="71.0"/>
+  </properties>
+  <testcase name="Register five Customers with new prepaid Customer Accounts" classname="RunCucumberTest" time="0.128">
+    <system-out><![CDATA[
+@IA6 @E-C1 @C-01
+&amp#27;[1mScenario:&amp#27;[22m Register five Customers with new prepaid Customer Accounts &amp#27;[90m# classpath:at/technikum/evcharging/features/ec1_get_started.feature:9&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe following Customers register:&amp#27;[39m                           &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.registerCustomers(io.cucumber.datatable.DataTable)&amp#27;[39m
+      | Customer     |
+      | Alex Morgan  |
+      | Sam Taylor   |
+      | Jamie Lee    |
+      | Robin Parker |
+      | Casey Jordan |
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mexactly those &amp#27;[1m5&amp#27;[22m Customers are registered&amp#27;[39m                    &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyRegistrations(int)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mevery new Customer Account has a Balance of &amp#27;[1m"0.00"&amp#27;[22m&amp#27;[39m           &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyNewBalances(java.lang.String)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Reject a duplicate Customer name" classname="RunCucumberTest" time="0.006">
+    <system-out><![CDATA[
+@IA6 @E-C1 @C-01 @error
+&amp#27;[1mScenario:&amp#27;[22m Reject a duplicate Customer name                                     &amp#27;[90m# classpath:at/technikum/evcharging/features/ec1_get_started.feature:21&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mCustomer &amp#27;[1m"Alex Morgan"&amp#27;[22m is registered&amp#27;[39m                                 &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.registerCustomer(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22ma Customer tries to register as &amp#27;[1m" alex morgan "&amp#27;[22m&amp#27;[39m                       &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.tryRegister(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe operation is rejected with &amp#27;[1m"Customer already exists: alex morgan"&amp#27;[22m&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.operationRejected(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22m&amp#27;[1m1&amp#27;[22m Customers are registered&amp#27;[39m                                             &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.customerCount(int)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Reject an empty Customer name" classname="RunCucumberTest" time="0.007">
+    <system-out><![CDATA[
+@IA6 @E-C1 @C-01 @error
+&amp#27;[1mScenario:&amp#27;[22m Reject an empty Customer name                                   &amp#27;[90m# classpath:at/technikum/evcharging/features/ec1_get_started.feature:28&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22ma Customer tries to register as &amp#27;[1m"   "&amp#27;[22m&amp#27;[39m                            &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.tryRegister(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe operation is rejected with &amp#27;[1m"Customer name must not be blank"&amp#27;[22m&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.operationRejected(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22m&amp#27;[1m0&amp#27;[22m Customers are registered&amp#27;[39m                                        &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.customerCount(int)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Trim a Customer name when registering" classname="RunCucumberTest" time="0.004">
+    <system-out><![CDATA[
+@IA6 @E-C1 @C-01 @edge
+&amp#27;[1mScenario:&amp#27;[22m Trim a Customer name when registering                   &amp#27;[90m# classpath:at/technikum/evcharging/features/ec1_get_started.feature:34&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe following Customers register:&amp#27;[39m                        &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.registerCustomers(io.cucumber.datatable.DataTable)&amp#27;[39m
+      | Customer    |
+      | Alex Morgan |
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mCustomer &amp#27;[1m"alex morgan"&amp#27;[22m has registered name &amp#27;[1m"Alex Morgan"&amp#27;[22m&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.registeredName(java.lang.String,java.lang.String)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Create a Location" classname="RunCucumberTest" time="0.002">
+    <system-out><![CDATA[
+@IA6 @E-O1 @O-01
+&amp#27;[1mScenario:&amp#27;[22m Create a Location                                       &amp#27;[90m# classpath:at/technikum/evcharging/features/eo1_manage_network.feature:9&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner creates Location &amp#27;[1m"Vienna Central"&amp#27;[22m&amp#27;[39m              &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.createLocation(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mLocation &amp#27;[1m"Vienna Central"&amp#27;[22m exists without Charging Points&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.emptyLocation(java.lang.String)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Reject a duplicate Location name" classname="RunCucumberTest" time="0.005">
+    <system-out><![CDATA[
+@IA6 @E-O1 @O-01 @error
+&amp#27;[1mScenario:&amp#27;[22m Reject a duplicate Location name                                        &amp#27;[90m# classpath:at/technikum/evcharging/features/eo1_manage_network.feature:14&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mLocation &amp#27;[1m"Vienna Central"&amp#27;[22m exists&amp#27;[39m                                        &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.createLocation(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner tries to create Location &amp#27;[1m" vienna central "&amp#27;[22m&amp#27;[39m                    &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.tryCreateLocation(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe operation is rejected with &amp#27;[1m"Location already exists: vienna central"&amp#27;[22m&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.operationRejected(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mthe EV Charging Network contains &amp#27;[1m1&amp#27;[22m Locations&amp#27;[39m                              &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.locationCount(int)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Reject an empty Location name" classname="RunCucumberTest" time="0.004">
+    <system-out><![CDATA[
+@IA6 @E-O1 @O-01 @error
+&amp#27;[1mScenario:&amp#27;[22m Reject an empty Location name                                   &amp#27;[90m# classpath:at/technikum/evcharging/features/eo1_manage_network.feature:21&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner tries to create Location &amp#27;[1m"   "&amp#27;[22m&amp#27;[39m                         &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.tryCreateLocation(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe operation is rejected with &amp#27;[1m"Location name must not be blank"&amp#27;[22m&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.operationRejected(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mthe EV Charging Network contains &amp#27;[1m0&amp#27;[22m Locations&amp#27;[39m                      &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.locationCount(int)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="View all ten example Locations and their Charging Points" classname="RunCucumberTest" time="0.014">
+    <system-out><![CDATA[
+@IA6 @E-O1 @O-02
+&amp#27;[1mScenario:&amp#27;[22m View all ten example Locations and their Charging Points                     &amp#27;[90m# classpath:at/technikum/evcharging/features/eo1_manage_network.feature:27&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe following Locations and Charging Points exist:&amp#27;[39m                           &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.exampleNetwork(io.cucumber.datatable.DataTable)&amp#27;[39m
+      | Location           | Charging Points |
+      | Vienna Central     | 2               |
+      | Vienna North       | 3               |
+      | Vienna South       | 4               |
+      | Vienna West        | 5               |
+      | Graz Central       | 2               |
+      | Linz Central       | 3               |
+      | Salzburg Central   | 4               |
+      | Innsbruck Central  | 5               |
+      | Klagenfurt Central | 2               |
+      | St Poelten Central | 3               |
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner views all Locations&amp#27;[39m                                                 &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.viewLocations()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe Location overview contains exactly the listed Locations in creation order&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyLocations()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mevery listed Location has the specified number of Charging Points&amp#27;[39m              &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyPointCounts()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mevery listed Location has both AC and DC Charging Points&amp#27;[39m                       &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyModes()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mall listed Charging Points are Available&amp#27;[39m                                       &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyInitialAvailability()&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="View an empty EV Charging Network" classname="RunCucumberTest" time="0.001">
+    <system-out><![CDATA[
+@IA6 @E-O1 @O-02 @edge
+&amp#27;[1mScenario:&amp#27;[22m View an empty EV Charging Network &amp#27;[90m# classpath:at/technikum/evcharging/features/eo1_manage_network.feature:47&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner views all Locations&amp#27;[39m      &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.viewLocations()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe Location overview is empty&amp#27;[39m     &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.noLocations()&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Viewing Locations does not allow callers to change the managed collection" classname="RunCucumberTest" time="0.002">
+    <system-out><![CDATA[
+@IA6 @E-O1 @O-02 @edge
+&amp#27;[1mScenario:&amp#27;[22m Viewing Locations does not allow callers to change the managed collection &amp#27;[90m# classpath:at/technikum/evcharging/features/eo1_manage_network.feature:52&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mLocation &amp#27;[1m"Vienna Central"&amp#27;[22m exists&amp#27;[39m                                          &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.createLocation(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner views all Locations&amp#27;[39m                                              &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.viewLocations()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe Location overview cannot be modified&amp#27;[39m                                   &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.readOnlyLocations()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mthe EV Charging Network contains &amp#27;[1m1&amp#27;[22m Locations&amp#27;[39m                                &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.locationCount(int)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Example #1.1" classname="RunCucumberTest" time="0.008">
+    <system-out><![CDATA[
+@IA6 @E-O1 @O-05
+&amp#27;[1mScenario Outline:&amp#27;[22m Add an AC or DC Charging Point to a Location                                      &amp#27;[90m# classpath:at/technikum/evcharging/features/eo1_manage_network.feature:66&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mLocation &amp#27;[1m"Vienna Central"&amp#27;[22m exists&amp#27;[39m                                                          &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.createLocation(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner adds Charging Point &amp#27;[1m"CP-01"&amp#27;[22m with Charging Mode &amp#27;[1m"AC"&amp#27;[22m to Location &amp#27;[1m"Vienna Central"&amp#27;[22m&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.addPoint(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has Charging Mode &amp#27;[1m"AC"&amp#27;[22m&amp#27;[39m                 &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyMode(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has Operating Status &amp#27;[1m"Available"&amp#27;[22m&amp#27;[39m        &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Example #1.2" classname="RunCucumberTest" time="0.008">
+    <system-out><![CDATA[
+@IA6 @E-O1 @O-05
+&amp#27;[1mScenario Outline:&amp#27;[22m Add an AC or DC Charging Point to a Location                                      &amp#27;[90m# classpath:at/technikum/evcharging/features/eo1_manage_network.feature:67&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mLocation &amp#27;[1m"Vienna Central"&amp#27;[22m exists&amp#27;[39m                                                          &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.createLocation(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner adds Charging Point &amp#27;[1m"CP-01"&amp#27;[22m with Charging Mode &amp#27;[1m"DC"&amp#27;[22m to Location &amp#27;[1m"Vienna Central"&amp#27;[22m&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.addPoint(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has Charging Mode &amp#27;[1m"DC"&amp#27;[22m&amp#27;[39m                 &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyMode(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has Operating Status &amp#27;[1m"Available"&amp#27;[22m&amp#27;[39m        &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Reject a duplicate Charging Point identifier in the same Location" classname="RunCucumberTest" time="0.005">
+    <system-out><![CDATA[
+@IA6 @E-O1 @O-05 @error
+&amp#27;[1mScenario:&amp#27;[22m Reject a duplicate Charging Point identifier in the same Location                                   &amp#27;[90m# classpath:at/technikum/evcharging/features/eo1_manage_network.feature:70&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mLocation &amp#27;[1m"Vienna Central"&amp#27;[22m exists&amp#27;[39m                                                                    &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.createLocation(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m with Charging Mode &amp#27;[1m"AC"&amp#27;[22m exists at Location &amp#27;[1m"Vienna Central"&amp#27;[22m&amp#27;[39m                    &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.existingPoint(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner tries to add Charging Point &amp#27;[1m" cp-01 "&amp#27;[22m with Charging Mode &amp#27;[1m"DC"&amp#27;[22m to Location &amp#27;[1m"Vienna Central"&amp#27;[22m&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.tryAddPoint(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe operation is rejected with &amp#27;[1m"Charging Point already exists: cp-01"&amp#27;[22m&amp#27;[39m                                &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.operationRejected(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mLocation &amp#27;[1m"Vienna Central"&amp#27;[22m contains &amp#27;[1m1&amp#27;[22m Charging Points&amp#27;[39m                                                  &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.pointsCount(java.lang.String,int)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has Charging Mode &amp#27;[1m"AC"&amp#27;[22m&amp#27;[39m                            &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyMode(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Charging Point identifiers are scoped to a Location" classname="RunCucumberTest" time="0.006">
+    <system-out><![CDATA[
+@IA6 @E-O1 @O-05 @edge
+&amp#27;[1mScenario:&amp#27;[22m Charging Point identifiers are scoped to a Location                                     &amp#27;[90m# classpath:at/technikum/evcharging/features/eo1_manage_network.feature:79&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mLocation &amp#27;[1m"Vienna Central"&amp#27;[22m exists&amp#27;[39m                                                        &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.createLocation(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mLocation &amp#27;[1m"Vienna North"&amp#27;[22m exists&amp#27;[39m                                                            &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.createLocation(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m with Charging Mode &amp#27;[1m"AC"&amp#27;[22m exists at Location &amp#27;[1m"Vienna Central"&amp#27;[22m&amp#27;[39m        &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.existingPoint(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner adds Charging Point &amp#27;[1m"CP-01"&amp#27;[22m with Charging Mode &amp#27;[1m"DC"&amp#27;[22m to Location &amp#27;[1m"Vienna North"&amp#27;[22m&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.addPoint(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has Charging Mode &amp#27;[1m"AC"&amp#27;[22m&amp#27;[39m               &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyMode(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna North"&amp#27;[22m has Charging Mode &amp#27;[1m"DC"&amp#27;[22m&amp#27;[39m                  &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyMode(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Reject adding a Charging Point to an unknown Location" classname="RunCucumberTest" time="0.002">
+    <system-out><![CDATA[
+@IA6 @E-O1 @O-05 @error
+&amp#27;[1mScenario:&amp#27;[22m Reject adding a Charging Point to an unknown Location                                      &amp#27;[90m# classpath:at/technikum/evcharging/features/eo1_manage_network.feature:88&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner tries to add Charging Point &amp#27;[1m"CP-01"&amp#27;[22m with Charging Mode &amp#27;[1m"AC"&amp#27;[22m to Location &amp#27;[1m"Unknown"&amp#27;[22m&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.tryAddPoint(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe operation is rejected with &amp#27;[1m"Unknown Location: Unknown"&amp#27;[22m&amp#27;[39m                                  &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.operationRejected(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mthe EV Charging Network contains &amp#27;[1m0&amp#27;[22m Locations&amp#27;[39m                                                 &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.locationCount(int)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Example #1.1" classname="RunCucumberTest" time="0.002">
+    <system-out><![CDATA[
+@IA6 @E-O1 @O-06
+&amp#27;[1mScenario Outline:&amp#27;[22m Update the Operating Status without changing the Charging Mode             &amp#27;[90m# classpath:at/technikum/evcharging/features/eo1_manage_network.feature:104&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mLocation &amp#27;[1m"Vienna Central"&amp#27;[22m exists&amp#27;[39m                                                   &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.createLocation(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m with Charging Mode &amp#27;[1m"DC"&amp#27;[22m exists at Location &amp#27;[1m"Vienna Central"&amp#27;[22m&amp#27;[39m   &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.existingPoint(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has been set to &amp#27;[1m"Available"&amp#27;[22m&amp#27;[39m      &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.setStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner sets Charging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m to &amp#27;[1m"Occupied"&amp#27;[22m&amp#27;[39m    &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.setStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has Operating Status &amp#27;[1m"Occupied"&amp#27;[22m&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has Charging Mode &amp#27;[1m"DC"&amp#27;[22m&amp#27;[39m           &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyMode(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m reports availability &amp#27;[1m"false"&amp#27;[22m&amp#27;[39m     &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyAvailable(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Example #1.2" classname="RunCucumberTest" time="0.008">
+    <system-out><![CDATA[
+@IA6 @E-O1 @O-06
+&amp#27;[1mScenario Outline:&amp#27;[22m Update the Operating Status without changing the Charging Mode              &amp#27;[90m# classpath:at/technikum/evcharging/features/eo1_manage_network.feature:105&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mLocation &amp#27;[1m"Vienna Central"&amp#27;[22m exists&amp#27;[39m                                                    &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.createLocation(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m with Charging Mode &amp#27;[1m"DC"&amp#27;[22m exists at Location &amp#27;[1m"Vienna Central"&amp#27;[22m&amp#27;[39m    &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.existingPoint(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has been set to &amp#27;[1m"Occupied"&amp#27;[22m&amp#27;[39m        &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.setStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner sets Charging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m to &amp#27;[1m"Available"&amp#27;[22m&amp#27;[39m    &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.setStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has Operating Status &amp#27;[1m"Available"&amp#27;[22m&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has Charging Mode &amp#27;[1m"DC"&amp#27;[22m&amp#27;[39m            &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyMode(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m reports availability &amp#27;[1m"true"&amp#27;[22m&amp#27;[39m       &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyAvailable(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Example #1.3" classname="RunCucumberTest" time="0.005">
+    <system-out><![CDATA[
+@IA6 @E-O1 @O-06
+&amp#27;[1mScenario Outline:&amp#27;[22m Update the Operating Status without changing the Charging Mode                 &amp#27;[90m# classpath:at/technikum/evcharging/features/eo1_manage_network.feature:106&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mLocation &amp#27;[1m"Vienna Central"&amp#27;[22m exists&amp#27;[39m                                                       &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.createLocation(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m with Charging Mode &amp#27;[1m"DC"&amp#27;[22m exists at Location &amp#27;[1m"Vienna Central"&amp#27;[22m&amp#27;[39m       &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.existingPoint(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has been set to &amp#27;[1m"Available"&amp#27;[22m&amp#27;[39m          &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.setStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner sets Charging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m to &amp#27;[1m"Out of Order"&amp#27;[22m&amp#27;[39m    &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.setStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has Operating Status &amp#27;[1m"Out of Order"&amp#27;[22m&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has Charging Mode &amp#27;[1m"DC"&amp#27;[22m&amp#27;[39m               &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyMode(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m reports availability &amp#27;[1m"false"&amp#27;[22m&amp#27;[39m         &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyAvailable(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Example #1.4" classname="RunCucumberTest" time="0.002">
+    <system-out><![CDATA[
+@IA6 @E-O1 @O-06
+&amp#27;[1mScenario Outline:&amp#27;[22m Update the Operating Status without changing the Charging Mode              &amp#27;[90m# classpath:at/technikum/evcharging/features/eo1_manage_network.feature:107&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mLocation &amp#27;[1m"Vienna Central"&amp#27;[22m exists&amp#27;[39m                                                    &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.createLocation(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m with Charging Mode &amp#27;[1m"DC"&amp#27;[22m exists at Location &amp#27;[1m"Vienna Central"&amp#27;[22m&amp#27;[39m    &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.existingPoint(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has been set to &amp#27;[1m"Out of Order"&amp#27;[22m&amp#27;[39m    &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.setStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner sets Charging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m to &amp#27;[1m"Available"&amp#27;[22m&amp#27;[39m    &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.setStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has Operating Status &amp#27;[1m"Available"&amp#27;[22m&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has Charging Mode &amp#27;[1m"DC"&amp#27;[22m&amp#27;[39m            &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyMode(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m reports availability &amp#27;[1m"true"&amp#27;[22m&amp#27;[39m       &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyAvailable(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Example #1.5" classname="RunCucumberTest" time="0.006">
+    <system-out><![CDATA[
+@IA6 @E-O1 @O-06
+&amp#27;[1mScenario Outline:&amp#27;[22m Update the Operating Status without changing the Charging Mode                 &amp#27;[90m# classpath:at/technikum/evcharging/features/eo1_manage_network.feature:108&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mLocation &amp#27;[1m"Vienna Central"&amp#27;[22m exists&amp#27;[39m                                                       &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.createLocation(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m with Charging Mode &amp#27;[1m"DC"&amp#27;[22m exists at Location &amp#27;[1m"Vienna Central"&amp#27;[22m&amp#27;[39m       &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.existingPoint(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has been set to &amp#27;[1m"Occupied"&amp#27;[22m&amp#27;[39m           &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.setStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner sets Charging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m to &amp#27;[1m"Out of Order"&amp#27;[22m&amp#27;[39m    &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.setStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has Operating Status &amp#27;[1m"Out of Order"&amp#27;[22m&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has Charging Mode &amp#27;[1m"DC"&amp#27;[22m&amp#27;[39m               &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyMode(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m reports availability &amp#27;[1m"false"&amp#27;[22m&amp#27;[39m         &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyAvailable(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Example #1.6" classname="RunCucumberTest" time="0.004">
+    <system-out><![CDATA[
+@IA6 @E-O1 @O-06
+&amp#27;[1mScenario Outline:&amp#27;[22m Update the Operating Status without changing the Charging Mode             &amp#27;[90m# classpath:at/technikum/evcharging/features/eo1_manage_network.feature:109&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mLocation &amp#27;[1m"Vienna Central"&amp#27;[22m exists&amp#27;[39m                                                   &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.createLocation(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m with Charging Mode &amp#27;[1m"DC"&amp#27;[22m exists at Location &amp#27;[1m"Vienna Central"&amp#27;[22m&amp#27;[39m   &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.existingPoint(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has been set to &amp#27;[1m"Out of Order"&amp#27;[22m&amp#27;[39m   &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.setStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner sets Charging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m to &amp#27;[1m"Occupied"&amp#27;[22m&amp#27;[39m    &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.setStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has Operating Status &amp#27;[1m"Occupied"&amp#27;[22m&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m has Charging Mode &amp#27;[1m"DC"&amp#27;[22m&amp#27;[39m           &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyMode(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mCharging Point &amp#27;[1m"CP-01"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m reports availability &amp#27;[1m"false"&amp#27;[22m&amp#27;[39m     &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyAvailable(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Reject a status update for an unknown Charging Point" classname="RunCucumberTest" time="0.004">
+    <system-out><![CDATA[
+@IA6 @E-O1 @O-06 @error
+&amp#27;[1mScenario:&amp#27;[22m Reject a status update for an unknown Charging Point                                      &amp#27;[90m# classpath:at/technikum/evcharging/features/eo1_manage_network.feature:112&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mLocation &amp#27;[1m"Vienna Central"&amp#27;[22m exists&amp#27;[39m                                                          &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.createLocation(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner tries to set Charging Point &amp#27;[1m"Unknown"&amp#27;[22m at Location &amp#27;[1m"Vienna Central"&amp#27;[22m to &amp#27;[1m"Occupied"&amp#27;[22m&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.trySetStatus(java.lang.String,java.lang.String,java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe operation is rejected with &amp#27;[1m"Unknown Charging Point: Unknown"&amp#27;[22m&amp#27;[39m                           &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.operationRejected(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22mLocation &amp#27;[1m"Vienna Central"&amp#27;[22m contains &amp#27;[1m0&amp#27;[22m Charging Points&amp#27;[39m                                        &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.pointsCount(java.lang.String,int)&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="View all five registered Customers" classname="RunCucumberTest" time="0.017">
+    <system-out><![CDATA[
+@IA6 @E-O4 @O-14
+&amp#27;[1mScenario:&amp#27;[22m View all five registered Customers                                               &amp#27;[90m# classpath:at/technikum/evcharging/features/eo4_manage_customers.feature:8&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mthe following Customers are registered:&amp#27;[39m                                          &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.registerCustomers(io.cucumber.datatable.DataTable)&amp#27;[39m
+      | Customer     |
+      | Alex Morgan  |
+      | Sam Taylor   |
+      | Jamie Lee    |
+      | Robin Parker |
+      | Casey Jordan |
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner views registered Customers&amp#27;[39m                                              &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.viewCustomers()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe Customer overview contains exactly the listed Customers in registration order&amp#27;[39m &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.verifyCustomerOverview()&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="View Customers before anyone has registered" classname="RunCucumberTest" time="0.001">
+    <system-out><![CDATA[
+@IA6 @E-O4 @O-14 @edge
+&amp#27;[1mScenario:&amp#27;[22m View Customers before anyone has registered &amp#27;[90m# classpath:at/technikum/evcharging/features/eo4_manage_customers.feature:20&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner views registered Customers&amp#27;[39m         &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.viewCustomers()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe Customer overview is empty&amp#27;[39m               &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.noCustomers()&amp#27;[39m
+]]></system-out>
+  </testcase>
+  <testcase name="Viewing Customers does not allow callers to remove registrations" classname="RunCucumberTest" time="0.002">
+    <system-out><![CDATA[
+@IA6 @E-O4 @O-14 @edge
+&amp#27;[1mScenario:&amp#27;[22m Viewing Customers does not allow callers to remove registrations &amp#27;[90m# classpath:at/technikum/evcharging/features/eo4_manage_customers.feature:25&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mGiven &amp#27;[22mCustomer &amp#27;[1m"Alex Morgan"&amp#27;[22m is registered&amp#27;[39m                             &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.registerCustomer(java.lang.String)&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mWhen &amp#27;[22mthe Owner views registered Customers&amp#27;[39m                              &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.viewCustomers()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mThen &amp#27;[22mthe Customer overview cannot be modified&amp#27;[39m                          &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.readOnlyCustomers()&amp#27;[39m
+  &amp#27;[32m✔&amp#27;[39m &amp#27;[32m&amp#27;[1mAnd &amp#27;[22m&amp#27;[1m1&amp#27;[22m Customers are registered&amp#27;[39m                                         &amp#27;[90m# at.technikum.evcharging.steps.StaticMvpSteps.customerCount(int)&amp#27;[39m
+]]></system-out>
+  </testcase>
+</testsuite>

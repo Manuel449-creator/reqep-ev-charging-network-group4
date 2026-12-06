@@ -1,107 +1,68 @@
-# EV Charging Network – REQEP Group 4
+# EV Charging Network - REQEP Group 4
 
-Course project for **Requirements Engineering Project (REQEP), WS 2026**, FH Technikum Wien.
-We develop a software solution for the customer needs *"EV Charging Network"* in **Behavior-Driven Development (BDD)** style:
-requirements are written as Gherkin feature files, verified by Cucumber step definitions and implemented as plain Java business domain objects.
+IA6 static MVP, prepared for review on 6 December 2026. **Nothing has been submitted to Moodle.**
 
-## Team
+Course: Requirements Engineering Project, WS 2026, FH Technikum Wien. Team: Konstantin Mikula, Christopher Schramme, Manuel Wagner.
 
-| Member | GitHub |
-|---|---|
-| Konstantin Mikula | _tbd_ |
-| Christopher Schramme | _tbd_ |
-| Manuel Wagner | [@Manuel449-creator](https://github.com/Manuel449-creator) |
+## Run in IntelliJ IDEA
 
-## Customer needs (summary)
+Open this directory or `pom.xml` as a Maven project. Select a Java SDK 21 or newer. The existing project uses Oracle OpenJDK 27. Install/enable the Cucumber for Java, Gherkin and Mermaid plugins as needed.
 
-The Owner (CPO) operates an EV Charging Network with currently 10 Locations, each with 2 to 5 Charging Points (AC or DC, Operating Status *Available*, *Occupied* or *Out of Order*). Customers must register and top up their prepaid Customer Account before charging. A Charging Session is billed by Charging Mode, Charged Energy (kWh) and Charging Duration (minutes) using the Price List of the Location that was valid at the start of the session. Owner and Customers can view the Network Status (prices and Operating Status per Location) and the Ledger (date-sorted Top-ups and Charging Sessions with balance) at any time.
+- **All Cucumber tests**: shared run configuration in `.run/`, or run `RunCucumberTest`.
+- **Main**: shared run configuration in `.run/`, or run `at.technikum.evcharging.Main`.
+- **Domain Model**: open `docs/domain-model/domain-model.md` in the Markdown preview or either `.mmd` source in the Mermaid editor.
 
-No GUI, persistent storage or security is required – the system consists of Java business domain objects, management classes, a main program and automated acceptance tests.
+With Maven on the command line:
 
-All terms used in this repository follow the **[Glossary](docs/glossary.md)**.
-
-## Tech stack
-
-- Java 21+ (latest Oracle OpenJDK recommended), Maven
-- Cucumber (Gherkin feature files, Java step definitions) on the JUnit Platform
-- IntelliJ IDEA with the plugins *Cucumber for Java* and *Gherkin*
-
-## Getting started
-
-1. Clone the repository and open it in IntelliJ IDEA (*File → Open → pom.xml → Open as Project*).
-   Set the project SDK to the latest Oracle OpenJDK (*File → Project Structure → SDK*) and install the plugins *Cucumber for Java* and *Gherkin*.
-2. Run all acceptance tests with the shared run configuration **All Cucumber tests** (or right-click `RunCucumberTest` → *Run*), or on the command line:
-   ```bash
-   mvn test
-   ```
-3. Run the main program with the run configuration **Main** (`at.technikum.evcharging.Main`), or:
-   ```bash
-   mvn compile exec:java
-   ```
-
-## Project structure
-
-```
-src/main/java/at/technikum/evcharging/
-├── Main.java                 main program (demo of the business logic)
-├── model/                    business domain objects
-└── management/               management classes
-src/test/java/at/technikum/evcharging/
-├── RunCucumberTest.java      Cucumber test suite
-└── steps/                    step definitions (test code)
-src/test/resources/at/technikum/evcharging/features/
-└── *.feature                 one feature file per Epic
-docs/
-├── glossary.md               FA1 – unique terms (use them everywhere!)
-├── epics-user-stories.md     FA3 – Epics & User Stories
-├── user-story-map/           IA2 / FA8 – User Story Map exports
-├── domain-model/             FA5 – Domain Model Diagram (Modelio)
-├── presentation/             FA10 – final presentation
-└── anforderungen-checkliste.md  course requirements → repository/issue mapping
+```sh
+mvn clean test
+mvn compile exec:java
 ```
 
-## Requirements: Epics → feature files
+The first run downloads the Maven dependencies if they are not cached. Surefire writes test results to `target/surefire-reports/`. There is no GUI, database, authentication or external charging hardware.
 
-Each Epic corresponds to one activity of the User Story Map and to exactly one feature file. Details: [docs/epics-user-stories.md](docs/epics-user-stories.md).
+## Implemented IA6 scope
 
-| Epic | Persona | Title | User Stories | Feature file |
-|---|---|---|---|---|
-| E-C1 | Customer | Get Started | C-01 – C-07 | `ec1_get_started.feature` |
-| E-C2 | Customer | Find Charging Point | C-08, C-09 | `ec2_find_charging_point.feature` |
-| E-C3 | Customer | Charge Vehicle | C-10 – C-14 | `ec3_charge_vehicle.feature` |
-| E-C4 | Customer | Review Account | C-15, C-16 | `ec4_review_account.feature` |
-| E-O1 | Owner (CPO) | Manage Network | O-01 – O-07 | `eo1_manage_network.feature` |
-| E-O2 | Owner (CPO) | Manage Pricing | O-08, O-09, O-11 | `eo2_manage_pricing.feature` |
-| E-O3 | Owner (CPO) | Monitor Network | O-12, O-13 | `eo3_monitor_network.feature` |
-| E-O4 | Owner (CPO) | Manage Customers | O-14 – O-17 | `eo4_manage_customers.feature` |
+| Story | Epic / feature file | Behaviour |
+|---|---|---|
+| C-01 | E-C1 / ec1_get_started.feature | Register Customers with new prepaid Customer Accounts |
+| O-01 | E-O1 / eo1_manage_network.feature | Create a Location |
+| O-02 | E-O1 / eo1_manage_network.feature | View all Locations |
+| O-05 | E-O1 / eo1_manage_network.feature | Add AC/DC Charging Points to a Location |
+| O-06 | E-O1 / eo1_manage_network.feature | Update the Operating Status of a Charging Point |
+| O-14 | E-O4 / eo4_manage_customers.feature | View registered Customers |
 
-## Deliverables & deadlines
+25 executable Cucumber cases pass, including Scenario Outline examples. Every static User Story has at least two cases. The feature data contains **10 Locations, 2 to 5 Charging Points per Location (33 total), and 5 Customers**. Main creates the same example network, shows every static story and demonstrates the duplicate safeguard independently of test code.
 
-Each deliverable is a GitHub milestone; the matching issues are tracked on the project's Kanban board.
+Glossary, story IDs and Epic structure follow the submissions from 25 November. The canonical term for a charging station is **Location**. All eight Epic feature files remain in place; five describe later work and intentionally have no IA6 scenarios.
 
-| Deliverable | Content | Due (23:59) | Points |
-|---|---|---|---|
-| FA1 / IA2 / FA3 | Glossary, User Story Map MVP, Epics & User Stories | 2026-11-25 ✅ submitted | 5 / 15 / 10 |
-| FA4 | GitHub Project Collaboration Base | 2026-12-09 | 5 |
-| FA5 | Domain Model Diagram (UML, Modelio → PDF) | 2026-12-09 | 5 |
-| IA6 | BDD MVP Part 1 – static: Locations, Charging Points, Customers | 2026-12-09 | 10 |
-| IA7 | BDD MVP Part 2 – dynamic: pricing, charging, Network Status, Ledger | 2027-01-11 | 15 |
-| FA8 | User Story Map Final | 2027-01-25 | 10 |
-| FA9 | BDD Final Release incl. ≥ 2 error/edge cases per feature file | 2027-01-25 | 15 |
-| FA10 | Final presentation (10 min) | 2027-01-25 | 10 |
+## Design and assumptions
 
-Final presentations: **2027-01-26** (in class).
+The business classes are `Location`, `ChargingPoint`, `Customer`, `ChargingMode`, `OperatingStatus`, with `LocationManager`, `CustomerManager` and `Main`. `Names` is a small validation utility. The new Customer Account starts at EUR 0.00. Top-ups, pricing, Charging Sessions, Network Status and Ledger functionality are planned for IA7, in line with the existing iteration split.
 
-## Workflow
+Names and Charging Point IDs are trimmed and compared case-insensitively. Customer names are unique in this name-based in-memory MVP. Charging Point IDs are unique only within their Location. A new Location may be empty while it is being configured; the sample counts do not impose an upper limit on future growth. The Owner can explicitly set any of the three defined Operating Status values. Collection membership is returned as read-only insertion-ordered snapshots.
 
-- **Kanban board:** GitHub Project with the columns *Backlog → Ready → In progress → In review → Done*. Pick a User Story from *Ready*, assign yourself and move it to *In progress*.
-- **Branches:** `main` always builds and all tests pass. Work on `feature/<issue-number>-<short-name>` (e.g. `feature/12-create-location`).
-- **Commits:** short imperative English messages, reference the issue (e.g. `Add Location management (#12)`).
-- **Pull requests:** open a PR into `main`, link the issue with `Closes #<number>`, let a teammate review, then merge.
-- **Definition of Done for a User Story:**
-  - Scenarios (acceptance criteria) in the Epic's feature file, using glossary terms
-  - Step definitions implemented, all Cucumber tests green
-  - Business domain objects / management classes implemented
-  - Main program shows the new behaviour
-  - Reviewed and merged into `main`
-- **Language:** everything in English (course requirement).
+See `docs/domain-model/domain-model.md` and the two-page PDF for the implemented model and the clearly marked IA7 design proposal. The original Modelio PDF is preserved for the final presentation's design reflection.
+
+## Validation
+
+Verified locally with Oracle OpenJDK 27.0.1.1, Maven, Cucumber 8.1.0, JUnit 6.1.3, Java release target 21. Acceptance cases were written first: 25 undefined cases in the initial run, then 25 passing cases after implementation. No scenarios are skipped and an empty suite is an error.
+
+See `docs/validation/` for the before/after logs, Surefire report and Main output. The logs show the local test-first cycle; they do not represent earlier team development history. This revision was prepared with AI assistance and is awaiting the user's and team's review.
+
+## Collaboration and deliverables
+
+- Public repository: https://github.com/Manuel449-creator/reqep-ev-charging-network-group4
+- Kanban board: https://github.com/users/Manuel449-creator/projects/2
+- GitHub access verified on 6 December: `RobertJonasFH`, `wi25b019`, `wi25b065` are collaborators.
+- The board contains all 32 story issues and prioritizes the six static stories in Ready. This revision is published on the `codex/ia6-static-mvp-review` branch for review. The board remains as observed before integration.
+- The original IntelliJ project already has a Git mapping and the repository remote configured. This source archive can be opened directly as a separate review copy.
+- **FA4**: repository URL prepared in `docs/FA4-submission.txt`.
+- **FA5**: `docs/domain-model/Domain-Model_Group4.pdf` plus editable Mermaid sources.
+- **IA6**: `Project-MVP1_Group4.zip`.
+
+FA4, FA5 and IA6 are due **9 December 2026, 23:59 Europe/Vienna**. IA7 is due 11 January 2027; FA8-FA10 are due 25 January 2027. Later deliverables are not implemented in this IA6 review copy.
+
+## Team workflow
+
+Backlog -> Ready -> In progress -> In review -> Done. Pick a story, create a feature branch, define acceptance criteria, implement the business logic and steps, extend Main, and request a teammate's review. Do not mark the online stories Done until the team has reviewed and integrated this copy.

@@ -1,0 +1,56 @@
+classDiagram
+direction TB
+class Location {
+  <<IA7 extension>>
+  -PriceList priceList
+  +setPriceList(PriceList priceList) void
+  +getPriceList() PriceList
+}
+class PriceList {
+  <<planned IA7>>
+  -BigDecimal energyPriceAc
+  -BigDecimal energyPriceDc
+  -BigDecimal parkingPriceAc
+  -BigDecimal parkingPriceDc
+  +getEnergyPrice(ChargingMode mode) BigDecimal
+  +getParkingPrice(ChargingMode mode) BigDecimal
+}
+class Customer {
+  <<IA7 extension>>
+  -List~LedgerEntry~ ledger
+  +topUp(BigDecimal amount) void
+  +startChargingSession(Location location, ChargingPoint point) ChargingSession
+  +endChargingSession(ChargingSession session, BigDecimal energy, int minutes) void
+  +getLedger() List~LedgerEntry~
+}
+class LedgerEntry {
+  <<abstract, planned IA7>>
+  -LocalDateTime timestamp
+  +getTimestamp() LocalDateTime
+  +getAmount() BigDecimal
+}
+class TopUp {
+  <<planned IA7>>
+  -BigDecimal amount
+  +getAmount() BigDecimal
+}
+class ChargingSession {
+  <<planned IA7>>
+  -Location location
+  -ChargingPoint chargingPoint
+  -BigDecimal energyPrice
+  -BigDecimal parkingPrice
+  -BigDecimal chargedEnergy
+  -int chargingDuration
+  +getChargingCost() BigDecimal
+  +getAmount() BigDecimal
+}
+class ChargingPoint {
+  <<existing IA6>>
+}
+Location "1" *-- "0..1" PriceList : current prices
+Customer "1" o-- "0..*" LedgerEntry : Ledger
+LedgerEntry <|-- TopUp
+LedgerEntry <|-- ChargingSession
+ChargingSession "0..*" --> "1" Location
+ChargingSession "0..*" --> "1" ChargingPoint
