@@ -21,7 +21,7 @@ On Windows use `mvnw.cmd`. In IntelliJ IDEA, open `pom.xml` as a Maven project, 
 | O-01 | Create Locations | 3 |
 | O-02 | View Locations and installed Charging Points | 3 |
 | O-05 | Add AC/DC Charging Points | 5 |
-| O-06 | Record Operating Status; a faulty point must be repaired before it can be Occupied | 7 |
+| O-06 | Update the Operating Status of a Charging Point | 7 |
 | O-14 | View registered Customers and their Customer Accounts | 3 |
 
 The 25 Cucumber cases are grouped by Epic in three feature files and tagged with the original story IDs. The Given steps of the feature files specify the example data explicitly: 10 Locations with 2 to 5 Charging Points each (33 in total, every Charging Point ID and Charging Mode listed) and 5 Customers. `Main` creates the same data in plain Java and demonstrates all six stories independently of the test code. Refused requests use `IllegalArgumentException`; the feature files state the expected message.
@@ -34,6 +34,7 @@ No GUI, database, authentication or external charging hardware is required for t
 - `src/main/java/at/technikum/evcharging/model/`: business objects and their management classes. Objects are created only through the managers (`LocationManager`, `CustomerManager`) and `Location`.
 - `src/test/resources/at/technikum/evcharging/features/`: English Gherkin specifications.
 - `src/test/java/at/technikum/evcharging/steps/`: shared scenario vocabulary, isolated per scenario.
+- `docs/` (GitHub repository only, not part of the IA6 ZIP): Glossary, User Stories, domain model and earlier deliverables.
 - `docs/domain-model/`: complete one-page MVP domain model, editable Mermaid source and domain rules.
 - `docs/submitted/`: original Glossary, User Story Map and User Stories.
 - `docs/validation/TEST-RESULTS.txt`: commands and latest test totals.
@@ -42,7 +43,7 @@ No GUI, database, authentication or external charging hardware is required for t
 
 `Location` is the canonical Glossary term for a charging station. At Registration the system assigns the Customer ID (C001, C002, ...); Customer names may repeat. Registration creates one Customer Account (ACC-C001, ...) with zero prepaid credit. Charging Point IDs are unique within their owning Location. A new Location may be empty during configuration; the example quantities do not limit future growth.
 
-In IA6 the Owner records the physical Operating Status. This is not a Charging Session and does not bill credit. Team assumption (not stated in the Customer Needs): a Charging Point that is Out of Order must return to Available before it can become Occupied. Session-driven state changes, Price Lists, Network Status and Ledger operations belong to IA7. Their complete design remains visible in the [domain model](docs/domain-model/domain-model.md).
+In IA6 the Owner records the physical Operating Status. This is not a Charging Session and does not bill credit. Session-driven state changes, Price Lists, Network Status and Ledger operations belong to IA7. Their complete design remains visible in the [domain model](docs/domain-model/domain-model.md).
 
 ## Requirements and collaboration
 

@@ -48,9 +48,9 @@ public class Main {
         ChargingPoint point = locationManager.getLocation("Vienna Central").getChargingPoint("CP-01");
         setStatus(point, OperatingStatus.OCCUPIED);
         setStatus(point, OperatingStatus.OUT_OF_ORDER);
-        System.out.println("Recording Occupied while Out of Order:");
-        tryRequest(() -> point.setOperatingStatus(OperatingStatus.OCCUPIED));
         setStatus(point, OperatingStatus.AVAILABLE);
+        System.out.println("Updating the unknown Charging Point CP-09:");
+        tryRequest(() -> locationManager.getLocation("Vienna Central").getChargingPoint("CP-09"));
 
         System.out.println();
         System.out.println("== C-01: Customers register and receive a prepaid Customer Account");
