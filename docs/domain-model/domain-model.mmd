@@ -19,7 +19,7 @@ class LocationManager {
   +getNetworkStatus() NetworkStatus
 }
 class CustomerManager {
-  +registerCustomer(id, name) Customer
+  +registerCustomer(name) Customer
   +getCustomer(id) Customer
   +getCustomers() Customer[]
 }
@@ -51,6 +51,8 @@ class OperatingStatus {
 class Customer {
   -id : String
   -name : String
+  +getId() String
+  +getName() String
   +getCustomerAccount() CustomerAccount
 }
 class CustomerAccount {
@@ -59,7 +61,7 @@ class CustomerAccount {
   +topUp(amount, postedAt) TopUp
   +getPrepaidCredit() BigDecimal
   +startChargingSession(point, startedAt) ChargingSession
-  +endChargingSession(session, endedAt, chargedEnergy) void
+  +endChargingSession(endedAt, chargedEnergy) void
   +getLedger() Ledger
 }
 class PriceList {
@@ -71,14 +73,14 @@ class PriceList {
   +getParkingPrice(mode) BigDecimal
 }
 class NetworkStatus {
-  -capturedAt : Instant
+  -generatedAt : Instant
   +getLocations() Location[]
   +getCurrentPriceList(location) PriceList
   +getOperatingStatus(point) OperatingStatus
 }
 class Ledger {
+  +post(entry) void
   +getEntriesByPostedAt() LedgerEntry[]
-  +getPrepaidCredit() BigDecimal
 }
 class LedgerEntry {
   <<abstract>>
@@ -101,11 +103,11 @@ class ChargingSession {
 }
 Main "1" *-- "1" LocationManager
 Main "1" *-- "1" CustomerManager
-LocationManager "1" o-- "0..*" Location : registers
-CustomerManager "1" o-- "0..*" Customer : registers
+LocationManager "1" *-- "0..*" Location : creates
+CustomerManager "1" *-- "0..*" Customer : registers
 Location "1" *-- "0..*" ChargingPoint : installs
 Location "1" *-- "0..1" PriceList : current
-LocationManager ..> NetworkStatus : produces
+LocationManager ..> NetworkStatus : creates on request
 NetworkStatus --> "0..*" Location : reports
 ChargingPoint ..> ChargingMode
 ChargingPoint ..> OperatingStatus
@@ -115,3 +117,4 @@ Ledger "1" *-- "0..*" LedgerEntry
 LedgerEntry <|-- TopUp
 LedgerEntry <|-- ChargingSession
 ChargingSession "0..*" --> "1" ChargingPoint : uses
+CustomerAccount "1" --> "0..1" ChargingSession : active

@@ -9,11 +9,11 @@ Reproduce from the project directory with a JDK 21+ selected:
   ./mvnw compile exec:java
 
 Latest result:
-  Cucumber acceptance cases: 26 passed, 0 failed, 0 errors, 0 skipped.
+  Cucumber acceptance cases: 25 passed, 0 failed, 0 errors, 0 skipped.
   JUnit domain integrity cases: 6 passed, 0 failed, 0 errors, 0 skipped.
-  Total: 32 passed.
+  Total: 31 passed.
 
-Main: 10 Locations, 33 Charging Points, 5 Customers and Customer Accounts.
+Main: 10 Locations, 33 Charging Points, 6 Customers (5 examples plus a namesake) and their Customer Accounts.
 All static story demonstrations complete successfully.
 
 Surefire creates fresh machine-local reports in target/surefire-reports/.

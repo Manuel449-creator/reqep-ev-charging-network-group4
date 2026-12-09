@@ -32,13 +32,16 @@ public final class ChargingPoint {
         return operatingStatus;
     }
 
-    /** IA6 records observed physical status. A faulty point must first return to service. */
+    /**
+     * IA6: the Owner records the observed physical status. Team assumption (not stated in the
+     * Customer Needs): a faulty Charging Point must be repaired (Available) before it can be Occupied.
+     */
     public void setOperatingStatus(OperatingStatus status) {
         if (status == null) {
             throw new DomainException(STATUS_REQUIRED, "An Operating Status is required");
         }
         if (operatingStatus == OperatingStatus.OUT_OF_ORDER && status == OperatingStatus.OCCUPIED) {
-            throw new DomainException(POINT_OUT_OF_ORDER, "Return the Charging Point to service before recording occupancy");
+            throw new DomainException(POINT_OUT_OF_ORDER, "Charging Point " + id + " is Out of Order and must be set to Available before it can be Occupied");
         }
         operatingStatus = status;
     }

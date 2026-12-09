@@ -20,9 +20,9 @@ class DomainIntegrityTest {
     @Test
     void customerOverviewDoesNotAllowRegistrationsToBeRemoved() {
         var manager = new CustomerManager();
-        manager.registerCustomer("C001", "Alex Morgan");
+        manager.registerCustomer("Alex Morgan");
         var snapshot = manager.getCustomers();
-        manager.registerCustomer("C002", "Sam Taylor");
+        manager.registerCustomer("Sam Taylor");
         assertEquals(1, snapshot.size());
         assertEquals(2, manager.getCustomers().size());
         assertThrows(UnsupportedOperationException.class, snapshot::clear);
@@ -59,15 +59,16 @@ class DomainIntegrityTest {
     }
 
     @Test
-    void normalizingIdentifiersCannotCreateTwoAccountsForTheSameCustomer() {
+    void customerIdsAreAssignedUniquelyAndLookupIgnoresCase() {
         var manager = new CustomerManager();
-        var customer = manager.registerCustomer(" c001 ", " Alex Morgan ");
-        assertEquals("C001", customer.getId());
-        assertEquals("Alex Morgan", customer.getName());
-        assertEquals(CUSTOMER_EXISTS, assertThrows(DomainException.class,
-                () -> manager.registerCustomer("C001", "Other person")).getReason());
-        assertSame(customer, manager.getCustomer("c001"));
-        assertEquals("ACC-C001", customer.getCustomerAccount().getId());
-        assertEquals(1, manager.getCustomers().size());
+        var first = manager.registerCustomer(" Alex Morgan ");
+        var second = manager.registerCustomer("Alex Morgan");
+        assertEquals("C001", first.getId());
+        assertEquals("C002", second.getId());
+        assertEquals("Alex Morgan", first.getName());
+        assertNotSame(first.getCustomerAccount(), second.getCustomerAccount());
+        assertSame(first, manager.getCustomer("c001"));
+        assertEquals(CUSTOMER_NOT_FOUND, assertThrows(DomainException.class,
+                () -> manager.getCustomer("C999")).getReason());
     }
 }

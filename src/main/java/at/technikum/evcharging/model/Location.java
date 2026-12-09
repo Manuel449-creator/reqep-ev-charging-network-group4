@@ -21,7 +21,7 @@ public final class Location {
     }
 
     public ChargingPoint addChargingPoint(String id, ChargingMode mode) {
-        String pointId = TextValues.require(id, POINT_ID_REQUIRED);
+        String pointId = TextValues.require(id, POINT_ID_REQUIRED, "A Charging Point needs an identifier");
         String key = TextValues.key(pointId);
         if (chargingPoints.containsKey(key)) {
             throw new DomainException(POINT_EXISTS, "Charging Point already exists: " + chargingPoints.get(key).getId());
@@ -35,7 +35,7 @@ public final class Location {
     }
 
     public ChargingPoint getChargingPoint(String id) {
-        String pointId = TextValues.require(id, POINT_ID_REQUIRED);
+        String pointId = TextValues.require(id, POINT_ID_REQUIRED, "A Charging Point needs an identifier");
         ChargingPoint point = chargingPoints.get(TextValues.key(pointId));
         if (point == null) {
             throw new DomainException(POINT_NOT_FOUND, "Unknown Charging Point: " + pointId);

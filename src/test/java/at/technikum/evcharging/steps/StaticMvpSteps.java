@@ -1,6 +1,5 @@
 package at.technikum.evcharging.steps;
 
-import at.technikum.evcharging.demo.ExampleData;
 import at.technikum.evcharging.model.ChargingMode;
 import at.technikum.evcharging.model.Customer;
 import at.technikum.evcharging.model.CustomerManager;
@@ -14,6 +13,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import static org.junit.jupiter.api.Assertions.*;
@@ -25,6 +25,7 @@ public class StaticMvpSteps {
     private List<Location> locationOverview;
     private List<Customer> customerOverview;
     private DomainException rejection;
+    private final List<List<String>> installedPoints = new ArrayList<>();
 
     @Given("Location {string} exists")
     @When("the Owner creates Location {string}")
@@ -47,9 +48,16 @@ public class StaticMvpSteps {
         assertEquals(count, locations.getLocations().size());
     }
 
-    @Given("the shared example EV Charging Network is configured")
-    public void configureNetwork() {
-        ExampleData.configureNetwork(locations);
+    @Given("the Owner has installed the following Charging Points:")
+    public void installPoints(DataTable table) {
+        for (Map<String, String> row : table.asMaps()) {
+            String name = row.get("Location");
+            if (locations.getLocations().stream().noneMatch(location -> location.getName().equals(name))) {
+                locations.createLocation(name);
+            }
+            addPoint(row.get("Charging Point"), row.get("Charging Mode"), name);
+            installedPoints.add(List.of(name, row.get("Charging Point"), row.get("Charging Mode")));
+        }
     }
 
     @When("the Owner views all Locations")
@@ -57,20 +65,21 @@ public class StaticMvpSteps {
         locationOverview = locations.getLocations();
     }
 
-    @Then("the Location overview is:")
-    public void locationOverview(DataTable expected) {
-        List<List<String>> actual = locationOverview.stream().flatMap(location ->
-                location.getChargingPoints().stream().map(point -> List.of(location.getName(),
-                        point.getId(), point.getChargingMode().name(), point.getOperatingStatus().getLabel())))
-                .toList();
+    @Then("the overview lists the Locations in this order with these numbers of Charging Points:")
+    public void overviewCounts(DataTable expected) {
+        List<List<String>> actual = locationOverview.stream().map(location ->
+                List.of(location.getName(), String.valueOf(location.getChargingPoints().size()))).toList();
         assertEquals(expected.asLists().subList(1, expected.height()), actual);
     }
 
-    @Then("the Locations have the following Charging Point counts:")
-    public void counts(DataTable table) {
-        for (Map<String, String> row : table.asMaps()) {
-            pointCount(row.get("Location"), Integer.parseInt(row.get("Charging Points")));
-        }
+    @Then("the overview shows every installed Charging Point with its Charging Mode and Operating Status {string}")
+    public void overviewPoints(String status) {
+        List<List<String>> actual = locationOverview.stream().flatMap(location ->
+                location.getChargingPoints().stream().map(point -> List.of(location.getName(),
+                        point.getId(), point.getChargingMode().name()))).toList();
+        assertEquals(installedPoints, actual);
+        locationOverview.forEach(location -> location.getChargingPoints().forEach(point ->
+                assertEquals(status(status), point.getOperatingStatus(), location.getName() + " " + point.getId())));
     }
 
     @Then("the Location overview has no Locations")
@@ -116,27 +125,24 @@ public class StaticMvpSteps {
         attempt(() -> setStatus(id, name, value));
     }
 
-    @Given("Customer {string} named {string} is registered")
-    @When("Customer {string} named {string} registers")
-    public void register(String id, String name) {
-        customers.registerCustomer(id, name);
+    @Given("a Customer named {string} has registered")
+    @When("a Customer named {string} registers")
+    @When("another Customer named {string} registers")
+    public void register(String name) {
+        customers.registerCustomer(name);
     }
 
-    @When("Customer {string} named {string} tries to register")
-    public void tryRegister(String id, String name) {
-        attempt(() -> register(id, name));
+    @When("a Customer named {string} tries to register")
+    public void tryRegister(String name) {
+        attempt(() -> register(name));
     }
 
+    @Given("the following Customers have registered:")
     @When("the following Customers register:")
     public void registerTable(DataTable table) {
         for (Map<String, String> row : table.asMaps()) {
-            register(row.get("Customer ID"), row.get("Name"));
+            register(row.get("Name"));
         }
-    }
-
-    @Given("the shared example Customers are registered")
-    public void exampleCustomers() {
-        ExampleData.registerCustomers(customers);
     }
 
     @Then("the registered Customers and their Customer Accounts are:")
@@ -149,16 +155,12 @@ public class StaticMvpSteps {
         assertEquals(count, customers.getCustomers().size());
     }
 
-    @Then("Customer {string} has Customer Account {string} with prepaid credit {string}")
-    public void account(String id, String accountId, String credit) {
-        var account = customers.getCustomer(id).getCustomerAccount();
-        assertEquals(accountId, account.getId());
-        assertEquals(0, account.getPrepaidCredit().compareTo(new BigDecimal(credit)));
-    }
-
-    @Then("Customer {string} is named {string}")
-    public void customerName(String id, String name) {
-        assertEquals(name, customers.getCustomer(id).getName());
+    @Then("Customer {string} named {string} has Customer Account {string} with prepaid credit {string}")
+    public void account(String id, String name, String accountId, String credit) {
+        Customer customer = customers.getCustomer(id);
+        assertEquals(name, customer.getName());
+        assertEquals(accountId, customer.getCustomerAccount().getId());
+        assertEquals(0, customer.getCustomerAccount().getPrepaidCredit().compareTo(new BigDecimal(credit)));
     }
 
     @When("the Owner views registered Customers")
@@ -188,12 +190,8 @@ public class StaticMvpSteps {
     public void faultyPoint() { refused(Reason.POINT_OUT_OF_ORDER); }
     @Then("the request is refused because the Charging Point is unknown")
     public void unknownPoint() { refused(Reason.POINT_NOT_FOUND); }
-    @Then("the request is refused because the Customer identifier is already registered")
-    public void duplicateCustomer() { refused(Reason.CUSTOMER_EXISTS); }
     @Then("the request is refused because a Customer name is required")
     public void missingCustomerName() { refused(Reason.CUSTOMER_NAME_REQUIRED); }
-    @Then("the request is refused because a Customer identifier is required")
-    public void missingCustomerId() { refused(Reason.CUSTOMER_ID_REQUIRED); }
 
     private void compareCustomers(DataTable expected, List<Customer> actual) {
         List<List<String>> rows = actual.stream().map(customer -> List.of(customer.getId(), customer.getName(),

@@ -10,29 +10,29 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-/** Loads the explicit shared fixtures for Main and the acceptance scenarios. */
+/**
+ * Loads the demo data for Main: the same 10 Locations, 33 Charging Points and 5 Customers
+ * that the feature files specify in their Given steps.
+ */
 public final class ExampleData {
     private ExampleData() { }
 
     public static void configureNetwork(LocationManager manager) {
-        for (String[] row : read("/examples/network.csv", 4)) {
+        for (String[] row : read("/examples/network.csv", 3)) {
             Location location = manager.getLocations().stream()
-                    .filter(existing -> existing.getName().equals(row[0]))
+                    .filter(existing -> existing.getName().equalsIgnoreCase(row[0]))
                     .findFirst().orElseGet(() -> manager.createLocation(row[0]));
-            if (!row[3].equals("Available")) {
-                throw new IllegalStateException("The installation fixture must use Available Charging Points");
-            }
             location.addChargingPoint(row[1], ChargingMode.valueOf(row[2]));
         }
     }
 
     public static void registerCustomers(CustomerManager manager) {
-        for (String[] row : read("/examples/customers.csv", 2)) {
-            manager.registerCustomer(row[0], row[1]);
+        for (String[] row : read("/examples/customers.csv", 1)) {
+            manager.registerCustomer(row[0]);
         }
     }
 
-    /** Internal fixtures contain unquoted fields with no embedded commas. */
+    /** Internal data files contain unquoted fields without embedded commas. */
     private static List<String[]> read(String resource, int columns) {
         var stream = ExampleData.class.getResourceAsStream(resource);
         if (stream == null) {
@@ -42,7 +42,7 @@ public final class ExampleData {
             return reader.lines().skip(1).filter(line -> !line.isBlank()).map(line -> {
                 String[] fields = line.split(",", -1);
                 if (fields.length != columns) {
-                    throw new IllegalStateException("Invalid example row in " + resource);
+                    throw new IllegalStateException("Invalid example row in " + resource + ": " + line);
                 }
                 return fields;
             }).toList();
