@@ -1,37 +1,42 @@
 package at.technikum.evcharging.model;
 
-import at.technikum.evcharging.support.DomainException;
-import at.technikum.evcharging.support.TextValues;
-import java.util.LinkedHashMap;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import static at.technikum.evcharging.support.DomainException.Reason.*;
 
-/** Creates and holds the Locations of the EV Charging Network in creation order. */
-public final class LocationManager {
-    private final Map<String, Location> locations = new LinkedHashMap<>();
+/** Creates and holds all Locations of the EV Charging Network. */
+public class LocationManager {
+    private final List<Location> locations = new ArrayList<>();
 
     public Location createLocation(String name) {
-        String locationName = TextValues.require(name, LOCATION_NAME_REQUIRED, "A Location needs a name");
-        String key = TextValues.key(locationName);
-        if (locations.containsKey(key)) {
-            throw new DomainException(LOCATION_EXISTS, "Location already exists: " + locations.get(key).getName());
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("A Location needs a name");
         }
-        Location location = new Location(locationName);
-        locations.put(key, location);
+        if (findLocation(name) != null) {
+            throw new IllegalArgumentException("Location " + findLocation(name).getName() + " already exists");
+        }
+        Location location = new Location(name.strip());
+        locations.add(location);
         return location;
     }
 
     public Location getLocation(String name) {
-        String locationName = TextValues.require(name, LOCATION_NAME_REQUIRED, "A Location needs a name");
-        Location location = locations.get(TextValues.key(locationName));
+        Location location = findLocation(name);
         if (location == null) {
-            throw new DomainException(LOCATION_NOT_FOUND, "Unknown Location: " + locationName);
+            throw new IllegalArgumentException("Unknown Location: " + name);
         }
         return location;
     }
 
     public List<Location> getLocations() {
-        return List.copyOf(locations.values());
+        return List.copyOf(locations);
+    }
+
+    private Location findLocation(String name) {
+        for (Location location : locations) {
+            if (location.getName().equalsIgnoreCase(name.strip())) {
+                return location;
+            }
+        }
+        return null;
     }
 }

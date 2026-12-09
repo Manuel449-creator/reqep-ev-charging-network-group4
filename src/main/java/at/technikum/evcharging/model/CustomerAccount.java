@@ -2,8 +2,8 @@ package at.technikum.evcharging.model;
 
 import java.math.BigDecimal;
 
-/** An identified prepaid Customer Account, owned by exactly one Customer. */
-public final class CustomerAccount {
+/** The prepaid Customer Account of one Customer. A new account has no prepaid credit. */
+public class CustomerAccount {
     private final String id;
     private final BigDecimal prepaidCredit = new BigDecimal("0.00");
 

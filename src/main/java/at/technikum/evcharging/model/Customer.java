@@ -1,7 +1,7 @@
 package at.technikum.evcharging.model;
 
-/** Registered through CustomerManager; names do not identify a person. */
-public final class Customer {
+/** A registered Customer with exactly one prepaid Customer Account. */
+public class Customer {
     private final String id;
     private final String name;
     private final CustomerAccount customerAccount;

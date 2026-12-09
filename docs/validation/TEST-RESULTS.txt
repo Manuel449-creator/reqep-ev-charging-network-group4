@@ -10,8 +10,7 @@ Reproduce from the project directory with a JDK 21+ selected:
 
 Latest result:
   Cucumber acceptance cases: 25 passed, 0 failed, 0 errors, 0 skipped.
-  JUnit domain integrity cases: 6 passed, 0 failed, 0 errors, 0 skipped.
-  Total: 31 passed.
+  Total: 25 passed.
 
 Main: 10 Locations, 33 Charging Points, 6 Customers (5 examples plus a namesake) and their Customer Accounts.
 All static story demonstrations complete successfully.

@@ -12,13 +12,13 @@ Feature: Manage Network
   Scenario: Do not create the same Location twice
     Given Location "Vienna Central" exists
     When the Owner tries to create Location "VIENNA CENTRAL"
-    Then the request is refused because the Location already exists
+    Then the request is refused with "Location Vienna Central already exists"
     And the EV Charging Network has 1 Locations
 
   @O-01 @error
   Scenario: A Location needs a name
     When the Owner tries to create Location ""
-    Then the request is refused because a Location name is required
+    Then the request is refused with "A Location needs a name"
     And the EV Charging Network has 0 Locations
 
   @O-02
@@ -104,7 +104,7 @@ Feature: Manage Network
     Given Location "Vienna Central" exists
     And Charging Point "CP-01" with Charging Mode "AC" exists at Location "Vienna Central"
     When the Owner tries to add Charging Point "CP-01" with Charging Mode "DC" to Location "Vienna Central"
-    Then the request is refused because the Charging Point already exists
+    Then the request is refused with "Charging Point CP-01 already exists at Vienna Central"
     And Location "Vienna Central" has 1 Charging Points
     And Charging Point "CP-01" at Location "Vienna Central" has Charging Mode "AC"
 
@@ -120,7 +120,7 @@ Feature: Manage Network
   @O-05 @error
   Scenario: Charging Points cannot be installed at an unknown Location
     When the Owner tries to add Charging Point "CP-01" with Charging Mode "AC" to Location "Unknown"
-    Then the request is refused because the Location is unknown
+    Then the request is refused with "Unknown Location: Unknown"
     And the EV Charging Network has 0 Locations
 
   # In IA6 the Owner records the observed physical status of a Charging Point.
@@ -149,12 +149,12 @@ Feature: Manage Network
     And Charging Point "CP-01" with Charging Mode "AC" exists at Location "Vienna Central"
     And Charging Point "CP-01" at Location "Vienna Central" has been set to "Out of Order"
     When the Owner tries to set Charging Point "CP-01" at Location "Vienna Central" to "Occupied"
-    Then the request is refused because the Charging Point is Out of Order
+    Then the request is refused with "Charging Point CP-01 is Out of Order and must be Available before it can be Occupied"
     And Charging Point "CP-01" at Location "Vienna Central" has Operating Status "Out of Order"
 
   @O-06 @error
   Scenario: An unknown Charging Point cannot have its Operating Status changed
     Given Location "Vienna Central" exists
     When the Owner tries to set Charging Point "Unknown" at Location "Vienna Central" to "Occupied"
-    Then the request is refused because the Charging Point is unknown
+    Then the request is refused with "Unknown Charging Point: Unknown"
     And Location "Vienna Central" has 0 Charging Points

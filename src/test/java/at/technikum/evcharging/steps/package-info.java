@@ -1,2 +1,2 @@
-/** Shared Cucumber vocabulary for the three static Epics, isolated per scenario. */
+/** Cucumber step definitions for the three static Epics. */
 package at.technikum.evcharging.steps;

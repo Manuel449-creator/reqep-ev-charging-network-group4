@@ -31,12 +31,11 @@
 | At least two cases per static story | C-01: 4; O-01: 3; O-02: 3; O-05: 5; O-06: 7; O-14: 3 |
 | 10 Locations, 2-5 Charging Points each | Given table in E-O1 lists all 33 Charging Points with ID and Charging Mode |
 | 5 Customers | Given/When tables in E-C1 and E-O4; system-assigned Customer IDs and Customer Accounts |
-| Main demo data | Same examples, loaded by Main from `src/main/resources/examples/` |
-| Java implementation | Domain objects, management classes, typed errors and step definitions |
+| Main demo data | Same examples, created in plain Java in `Main` |
+| Java implementation | Domain objects, management classes and step definitions |
 | Independent demonstration | Main exercises all six static stories |
-| Technical integrity | Six JUnit cases outside the business specifications |
 | Reproducible build | Maven Wrapper, JDK 21+ |
-| Validation | 25 Cucumber + 6 JUnit cases; commands and results in `validation/TEST-RESULTS.txt` |
+| Validation | 25 Cucumber cases; commands and results in `validation/TEST-RESULTS.txt` |
 
 ## Later scope
 
