@@ -1,10 +1,7 @@
 package at.technikum.evcharging.model;
 
-import at.technikum.evcharging.support.DomainException;
-import static at.technikum.evcharging.support.DomainException.Reason.*;
-
-/** A Charging Point has a fixed Charging Mode and belongs to exactly one Location. */
-public final class ChargingPoint {
+/** A Charging Point belongs to one Location and has a fixed Charging Mode. */
+public class ChargingPoint {
     private final String id;
     private final ChargingMode chargingMode;
     private final Location location;
@@ -32,16 +29,13 @@ public final class ChargingPoint {
         return operatingStatus;
     }
 
-    /**
-     * IA6: the Owner records the observed physical status. Team assumption (not stated in the
-     * Customer Needs): a faulty Charging Point must be repaired (Available) before it can be Occupied.
-     */
+    /** Team assumption: a Charging Point that is Out of Order must be Available again before it can be Occupied. */
     public void setOperatingStatus(OperatingStatus status) {
         if (status == null) {
-            throw new DomainException(STATUS_REQUIRED, "An Operating Status is required");
+            throw new IllegalArgumentException("An Operating Status is required");
         }
         if (operatingStatus == OperatingStatus.OUT_OF_ORDER && status == OperatingStatus.OCCUPIED) {
-            throw new DomainException(POINT_OUT_OF_ORDER, "Charging Point " + id + " is Out of Order and must be set to Available before it can be Occupied");
+            throw new IllegalArgumentException("Charging Point " + id + " is Out of Order and must be Available before it can be Occupied");
         }
         operatingStatus = status;
     }

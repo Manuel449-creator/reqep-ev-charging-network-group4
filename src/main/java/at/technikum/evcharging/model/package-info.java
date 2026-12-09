@@ -1,5 +1,5 @@
 /**
- * Business domain objects and their management classes. Package-scoped entity
- * constructors keep registrations and Location creation behind the managers.
+ * Business domain objects and their management classes.
+ * Locations and Customers are created only through their managers.
  */
 package at.technikum.evcharging.model;

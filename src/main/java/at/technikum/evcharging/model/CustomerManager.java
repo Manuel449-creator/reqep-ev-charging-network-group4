@@ -1,40 +1,32 @@
 package at.technikum.evcharging.model;
 
-import at.technikum.evcharging.support.DomainException;
-import at.technikum.evcharging.support.TextValues;
-import java.util.LinkedHashMap;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import static at.technikum.evcharging.support.DomainException.Reason.*;
 
-/**
- * Registers Customers and assigns their Customer IDs (C001, C002, ...) in registration order.
- * Names do not identify a Customer, so two people with the same name get different IDs.
- */
-public final class CustomerManager {
-    private final Map<String, Customer> customers = new LinkedHashMap<>();
-    private int lastNumber;
+/** Registers Customers and assigns their Customer IDs (C001, C002, ...). Names may repeat. */
+public class CustomerManager {
+    private final List<Customer> customers = new ArrayList<>();
 
     public Customer registerCustomer(String name) {
-        String customerName = TextValues.require(name, CUSTOMER_NAME_REQUIRED, "Registration needs a Customer name");
-        String customerId = "C%03d".formatted(++lastNumber);
-        Customer customer = new Customer(customerId, customerName);
-        customers.put(customerId, customer);
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Registration needs a Customer name");
+        }
+        String id = "C%03d".formatted(customers.size() + 1);
+        Customer customer = new Customer(id, name.strip());
+        customers.add(customer);
         return customer;
     }
 
     public Customer getCustomer(String id) {
-        String customerId = TextValues.require(id, CUSTOMER_NOT_FOUND, "A Customer ID is required")
-                .toUpperCase(Locale.ROOT);
-        Customer customer = customers.get(customerId);
-        if (customer == null) {
-            throw new DomainException(CUSTOMER_NOT_FOUND, "Unknown Customer ID: " + customerId);
+        for (Customer customer : customers) {
+            if (customer.getId().equalsIgnoreCase(id)) {
+                return customer;
+            }
         }
-        return customer;
+        throw new IllegalArgumentException("Unknown Customer: " + id);
     }
 
     public List<Customer> getCustomers() {
-        return List.copyOf(customers.values());
+        return List.copyOf(customers);
     }
 }

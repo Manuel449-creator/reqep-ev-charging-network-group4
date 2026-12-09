@@ -24,19 +24,16 @@ On Windows use `mvnw.cmd`. In IntelliJ IDEA, open `pom.xml` as a Maven project, 
 | O-06 | Record Operating Status; a faulty point must be repaired before it can be Occupied | 7 |
 | O-14 | View registered Customers and their Customer Accounts | 3 |
 
-The 25 Cucumber cases are grouped by Epic in three feature files and tagged with the original story IDs. Six JUnit tests cover collection integrity and input validation. The Given steps of the feature files specify the example data explicitly: 10 Locations with 2 to 5 Charging Points each (33 in total, every Charging Point ID and Charging Mode listed) and 5 Customers. `Main` demonstrates all six stories with the same data, loaded from `src/main/resources/examples/`, independently of the test code.
+The 25 Cucumber cases are grouped by Epic in three feature files and tagged with the original story IDs. The Given steps of the feature files specify the example data explicitly: 10 Locations with 2 to 5 Charging Points each (33 in total, every Charging Point ID and Charging Mode listed) and 5 Customers. `Main` creates the same data in plain Java and demonstrates all six stories independently of the test code. Refused requests use `IllegalArgumentException`; the feature files state the expected message.
 
 No GUI, database, authentication or external charging hardware is required for this course iteration.
 
 ## Structure
 
-- `src/main/java/at/technikum/evcharging/model/`: business objects and management classes. Package-scoped constructors enforce creation through the managers and owning aggregates.
-- `src/main/java/at/technikum/evcharging/support/`: validation and typed business rejection reasons.
-- `src/main/java/at/technikum/evcharging/demo/`: loader for the shared example data.
-- `src/main/resources/examples/`: demo data for `Main` (same examples as the feature files).
+- `src/main/java/at/technikum/evcharging/Main.java`: demo program.
+- `src/main/java/at/technikum/evcharging/model/`: business objects and their management classes. Objects are created only through the managers (`LocationManager`, `CustomerManager`) and `Location`.
 - `src/test/resources/at/technikum/evcharging/features/`: English Gherkin specifications.
 - `src/test/java/at/technikum/evcharging/steps/`: shared scenario vocabulary, isolated per scenario.
-- `src/test/java/at/technikum/evcharging/model/`: technical integrity tests.
 - `docs/domain-model/`: complete one-page MVP domain model, editable Mermaid source and domain rules.
 - `docs/submitted/`: original Glossary, User Story Map and User Stories.
 - `docs/validation/TEST-RESULTS.txt`: commands and latest test totals.

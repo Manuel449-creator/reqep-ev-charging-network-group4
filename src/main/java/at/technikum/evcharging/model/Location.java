@@ -1,16 +1,12 @@
 package at.technikum.evcharging.model;
 
-import at.technikum.evcharging.support.DomainException;
-import at.technikum.evcharging.support.TextValues;
-import java.util.LinkedHashMap;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import static at.technikum.evcharging.support.DomainException.Reason.*;
 
-/** A Location owns its Charging Points, with identifiers unique within the Location. */
-public final class Location {
+/** A Location (charging station) with its Charging Points. */
+public class Location {
     private final String name;
-    private final Map<String, ChargingPoint> chargingPoints = new LinkedHashMap<>();
+    private final List<ChargingPoint> chargingPoints = new ArrayList<>();
 
     Location(String name) {
         this.name = name;
@@ -21,29 +17,38 @@ public final class Location {
     }
 
     public ChargingPoint addChargingPoint(String id, ChargingMode mode) {
-        String pointId = TextValues.require(id, POINT_ID_REQUIRED, "A Charging Point needs an identifier");
-        String key = TextValues.key(pointId);
-        if (chargingPoints.containsKey(key)) {
-            throw new DomainException(POINT_EXISTS, "Charging Point already exists: " + chargingPoints.get(key).getId());
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("A Charging Point needs an identifier");
         }
         if (mode == null) {
-            throw new DomainException(MODE_REQUIRED, "A Charging Mode is required");
+            throw new IllegalArgumentException("A Charging Point needs a Charging Mode");
         }
-        ChargingPoint point = new ChargingPoint(pointId, mode, this);
-        chargingPoints.put(key, point);
+        if (findChargingPoint(id) != null) {
+            throw new IllegalArgumentException("Charging Point " + id.strip() + " already exists at " + name);
+        }
+        ChargingPoint point = new ChargingPoint(id.strip(), mode, this);
+        chargingPoints.add(point);
         return point;
     }
 
     public ChargingPoint getChargingPoint(String id) {
-        String pointId = TextValues.require(id, POINT_ID_REQUIRED, "A Charging Point needs an identifier");
-        ChargingPoint point = chargingPoints.get(TextValues.key(pointId));
+        ChargingPoint point = findChargingPoint(id);
         if (point == null) {
-            throw new DomainException(POINT_NOT_FOUND, "Unknown Charging Point: " + pointId);
+            throw new IllegalArgumentException("Unknown Charging Point: " + id);
         }
         return point;
     }
 
     public List<ChargingPoint> getChargingPoints() {
-        return List.copyOf(chargingPoints.values());
+        return List.copyOf(chargingPoints);
+    }
+
+    private ChargingPoint findChargingPoint(String id) {
+        for (ChargingPoint point : chargingPoints) {
+            if (point.getId().equalsIgnoreCase(id.strip())) {
+                return point;
+            }
+        }
+        return null;
     }
 }

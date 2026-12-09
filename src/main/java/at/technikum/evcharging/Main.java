@@ -1,84 +1,95 @@
 package at.technikum.evcharging;
 
-import at.technikum.evcharging.demo.ExampleData;
+import at.technikum.evcharging.model.ChargingMode;
 import at.technikum.evcharging.model.ChargingPoint;
 import at.technikum.evcharging.model.Customer;
 import at.technikum.evcharging.model.CustomerManager;
 import at.technikum.evcharging.model.Location;
 import at.technikum.evcharging.model.LocationManager;
 import at.technikum.evcharging.model.OperatingStatus;
-import at.technikum.evcharging.support.DomainException;
 
-/** Demonstrates every static MVP story with the business objects, independent of the test code. */
-public final class Main {
-    private final LocationManager locationManager = new LocationManager();
-    private final CustomerManager customerManager = new CustomerManager();
+import static at.technikum.evcharging.model.ChargingMode.AC;
+import static at.technikum.evcharging.model.ChargingMode.DC;
 
+/** Demonstrates the six static MVP stories with the business objects, independent of the test code. */
+public class Main {
     public static void main(String[] args) {
-        new Main().runDemo();
-    }
-
-    private void runDemo() {
+        LocationManager locationManager = new LocationManager();
+        CustomerManager customerManager = new CustomerManager();
         System.out.println("EV Charging Network - Group 4 - MVP Part 1");
 
-        section("O-01 / O-05: Owner creates 10 Locations and installs their Charging Points");
-        ExampleData.configureNetwork(locationManager);
-        System.out.printf("  Created %d Locations%n", locationManager.getLocations().size());
-        System.out.println("  Creating \"VIENNA CENTRAL\" a second time:");
-        refused(() -> locationManager.createLocation("VIENNA CENTRAL"));
+        System.out.println();
+        System.out.println("== O-01 / O-05: Owner creates 10 Locations and installs their Charging Points");
+        createLocation(locationManager, "Vienna Central", AC, DC);
+        createLocation(locationManager, "Vienna North", AC, AC, DC);
+        createLocation(locationManager, "Vienna South", AC, DC, DC, AC);
+        createLocation(locationManager, "Vienna West", DC, AC, DC, AC, DC);
+        createLocation(locationManager, "Graz Central", DC, AC);
+        createLocation(locationManager, "Linz Central", AC, DC, AC);
+        createLocation(locationManager, "Salzburg Central", DC, DC, AC, AC);
+        createLocation(locationManager, "Innsbruck Central", AC, DC, AC, DC, AC);
+        createLocation(locationManager, "Klagenfurt Central", AC, DC);
+        createLocation(locationManager, "St Poelten Central", DC, AC, DC);
+        System.out.println("Creating \"VIENNA CENTRAL\" a second time:");
+        tryRequest(() -> locationManager.createLocation("VIENNA CENTRAL"));
 
-        section("O-02: Owner views all Locations");
-        int points = 0;
+        System.out.println();
+        System.out.println("== O-02: Owner views all Locations");
         for (Location location : locationManager.getLocations()) {
-            System.out.printf("%s (%d Charging Points)%n", location.getName(), location.getChargingPoints().size());
+            System.out.println(location.getName() + " (" + location.getChargingPoints().size() + " Charging Points)");
             for (ChargingPoint point : location.getChargingPoints()) {
-                System.out.printf("  %s | %s | %s%n", point.getId(), point.getChargingMode(),
-                        point.getOperatingStatus().getLabel());
-                points++;
+                System.out.println("  " + point.getId() + " | " + point.getChargingMode()
+                        + " | " + point.getOperatingStatus().getLabel());
             }
         }
-        System.out.printf("Total: %d Locations, %d Charging Points%n", locationManager.getLocations().size(), points);
 
-        section("O-06: Owner updates the Operating Status of Vienna Central / CP-01");
+        System.out.println();
+        System.out.println("== O-06: Owner updates the Operating Status of Vienna Central / CP-01");
         ChargingPoint point = locationManager.getLocation("Vienna Central").getChargingPoint("CP-01");
         setStatus(point, OperatingStatus.OCCUPIED);
         setStatus(point, OperatingStatus.OUT_OF_ORDER);
-        System.out.println("  Recording Occupied while Out of Order:");
-        refused(() -> point.setOperatingStatus(OperatingStatus.OCCUPIED));
+        System.out.println("Recording Occupied while Out of Order:");
+        tryRequest(() -> point.setOperatingStatus(OperatingStatus.OCCUPIED));
         setStatus(point, OperatingStatus.AVAILABLE);
 
-        section("C-01: Customers register and receive a prepaid Customer Account");
-        ExampleData.registerCustomers(customerManager);
+        System.out.println();
+        System.out.println("== C-01: Customers register and receive a prepaid Customer Account");
+        for (String name : new String[]{"Alex Morgan", "Sam Taylor", "Jamie Lee", "Robin Parker", "Casey Jordan"}) {
+            customerManager.registerCustomer(name);
+        }
         Customer namesake = customerManager.registerCustomer("Alex Morgan");
-        System.out.printf("  Registered %d Customers; a second Customer named %s registered with Customer ID %s%n",
-                customerManager.getCustomers().size(), namesake.getName(), namesake.getId());
-        System.out.println("  Registering without a name:");
-        refused(() -> customerManager.registerCustomer("  "));
+        System.out.println("A second Customer named Alex Morgan registered with Customer ID " + namesake.getId());
+        System.out.println("Registering without a name:");
+        tryRequest(() -> customerManager.registerCustomer("  "));
 
-        section("O-14: Owner views registered Customers");
+        System.out.println();
+        System.out.println("== O-14: Owner views registered Customers");
         for (Customer customer : customerManager.getCustomers()) {
-            System.out.printf("  %s | %-12s | %s | prepaid credit EUR %s%n", customer.getId(), customer.getName(),
-                    customer.getCustomerAccount().getId(), customer.getCustomerAccount().getPrepaidCredit());
+            System.out.println("  " + customer.getId() + " | " + customer.getName() + " | "
+                    + customer.getCustomerAccount().getId() + " | prepaid credit EUR "
+                    + customer.getCustomerAccount().getPrepaidCredit());
         }
     }
 
-    private static void section(String title) {
-        System.out.println();
-        System.out.println("== " + title);
+    /** Creates a Location and installs one Charging Point (CP-01, CP-02, ...) per given Charging Mode. */
+    private static void createLocation(LocationManager manager, String name, ChargingMode... modes) {
+        Location location = manager.createLocation(name);
+        for (int i = 0; i < modes.length; i++) {
+            location.addChargingPoint("CP-%02d".formatted(i + 1), modes[i]);
+        }
     }
 
     private static void setStatus(ChargingPoint point, OperatingStatus status) {
         point.setOperatingStatus(status);
-        System.out.printf("  %s / %s is now %s%n", point.getLocation().getName(), point.getId(),
-                point.getOperatingStatus().getLabel());
+        System.out.println("  " + point.getId() + " is now " + point.getOperatingStatus().getLabel());
     }
 
-    private static void refused(Runnable request) {
+    private static void tryRequest(Runnable request) {
         try {
             request.run();
-            System.out.println("  Unexpected: the request was accepted");
-        } catch (DomainException ex) {
-            System.out.println("  Refused: " + ex.getMessage());
+            System.out.println("  Accepted");
+        } catch (IllegalArgumentException e) {
+            System.out.println("  Refused: " + e.getMessage());
         }
     }
 }

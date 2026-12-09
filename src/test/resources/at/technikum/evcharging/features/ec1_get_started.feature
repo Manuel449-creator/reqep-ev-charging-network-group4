@@ -39,5 +39,5 @@ Feature: Get Started
   @C-01 @error
   Scenario: Registration needs a Customer name
     When a Customer named "   " tries to register
-    Then the request is refused because a Customer name is required
+    Then the request is refused with "Registration needs a Customer name"
     And 0 Customers are registered
