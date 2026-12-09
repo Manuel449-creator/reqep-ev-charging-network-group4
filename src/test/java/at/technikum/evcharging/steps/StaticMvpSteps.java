@@ -1,205 +1,226 @@
 package at.technikum.evcharging.steps;
 
-import at.technikum.evcharging.management.CustomerManager;
-import at.technikum.evcharging.management.LocationManager;
+import at.technikum.evcharging.demo.ExampleData;
 import at.technikum.evcharging.model.ChargingMode;
-import at.technikum.evcharging.model.ChargingPoint;
 import at.technikum.evcharging.model.Customer;
+import at.technikum.evcharging.model.CustomerManager;
 import at.technikum.evcharging.model.Location;
+import at.technikum.evcharging.model.LocationManager;
 import at.technikum.evcharging.model.OperatingStatus;
+import at.technikum.evcharging.support.DomainException;
+import at.technikum.evcharging.support.DomainException.Reason;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Each scenario receives fresh managers; no scenario depends on another one. */
+/** Shared vocabulary across three Epics; Cucumber creates fresh state per scenario. */
 public class StaticMvpSteps {
     private final LocationManager locations = new LocationManager();
     private final CustomerManager customers = new CustomerManager();
-    private List<Map<String, String>> expectedLocations = List.of();
-    private List<String> expectedCustomers = List.of();
     private List<Location> locationOverview;
     private List<Customer> customerOverview;
-    private IllegalArgumentException rejection;
+    private DomainException rejection;
 
     @Given("Location {string} exists")
     @When("the Owner creates Location {string}")
-    public void createLocation(String name) { locations.createLocation(name); }
+    public void createLocation(String name) {
+        locations.createLocation(name);
+    }
 
     @When("the Owner tries to create Location {string}")
-    public void tryCreateLocation(String name) { attempt(() -> locations.createLocation(name)); }
-
-    @Then("Location {string} exists without Charging Points")
-    public void emptyLocation(String name) {
-        Location location = locations.getLocation(name);
-        assertEquals(name, location.getName());
-        assertTrue(location.getChargingPoints().isEmpty());
+    public void tryCreateLocation(String name) {
+        attempt(() -> locations.createLocation(name));
     }
 
-    @Then("the operation is rejected with {string}")
-    public void operationRejected(String message) {
-        assertNotNull(rejection, "Expected the business operation to reject the input");
-        assertEquals(message, rejection.getMessage());
+    @Then("Location {string} has {int} Charging Points")
+    public void pointCount(String name, int count) {
+        assertEquals(count, locations.getLocation(name).getChargingPoints().size());
     }
 
-    @Then("the EV Charging Network contains {int} Locations")
-    public void locationCount(int count) { assertEquals(count, locations.getLocations().size()); }
+    @Then("the EV Charging Network has {int} Locations")
+    public void locationCount(int count) {
+        assertEquals(count, locations.getLocations().size());
+    }
 
-    @Given("the following Locations and Charging Points exist:")
-    public void exampleNetwork(DataTable table) {
-        expectedLocations = table.asMaps(String.class, String.class);
-        for (Map<String, String> row : expectedLocations) {
-            Location location = locations.createLocation(row.get("Location"));
-            int count = Integer.parseInt(row.get("Charging Points"));
-            for (int i = 1; i <= count; i++) {
-                location.addChargingPoint("CP-%02d".formatted(i), i % 2 == 1 ? ChargingMode.AC : ChargingMode.DC);
-            }
-        }
+    @Given("the shared example EV Charging Network is configured")
+    public void configureNetwork() {
+        ExampleData.configureNetwork(locations);
     }
 
     @When("the Owner views all Locations")
-    public void viewLocations() { locationOverview = locations.getLocations(); }
+    public void viewLocations() {
+        locationOverview = locations.getLocations();
+    }
 
-    @Then("the Location overview contains exactly the listed Locations in creation order")
-    public void verifyLocations() {
-        assertEquals(expectedLocations.stream().map(row -> row.get("Location")).toList(),
+    @Then("the Location overview is:")
+    public void locationOverview(DataTable expected) {
+        List<List<String>> actual = locationOverview.stream().flatMap(location ->
+                location.getChargingPoints().stream().map(point -> List.of(location.getName(),
+                        point.getId(), point.getChargingMode().name(), point.getOperatingStatus().getLabel())))
+                .toList();
+        assertEquals(expected.asLists().subList(1, expected.height()), actual);
+    }
+
+    @Then("the Locations have the following Charging Point counts:")
+    public void counts(DataTable table) {
+        for (Map<String, String> row : table.asMaps()) {
+            pointCount(row.get("Location"), Integer.parseInt(row.get("Charging Points")));
+        }
+    }
+
+    @Then("the Location overview has no Locations")
+    public void emptyLocations() {
+        assertTrue(locationOverview.isEmpty());
+    }
+
+    @Then("the Location names in the overview are:")
+    public void locationNames(DataTable expected) {
+        assertEquals(expected.asMaps().stream().map(row -> row.get("Location")).toList(),
                 locationOverview.stream().map(Location::getName).toList());
     }
 
-    @Then("every listed Location has the specified number of Charging Points")
-    public void verifyPointCounts() {
-        for (Map<String, String> row : expectedLocations) {
-            assertEquals(Integer.parseInt(row.get("Charging Points")),
-                    locations.getLocation(row.get("Location")).getChargingPoints().size(), row.get("Location"));
-        }
-    }
-
-    @Then("every listed Location has both AC and DC Charging Points")
-    public void verifyModes() {
-        for (Location location : locationOverview) {
-            assertTrue(location.getChargingPoints().stream().anyMatch(p -> p.getChargingMode() == ChargingMode.AC));
-            assertTrue(location.getChargingPoints().stream().anyMatch(p -> p.getChargingMode() == ChargingMode.DC));
-        }
-    }
-
-    @Then("all listed Charging Points are Available")
-    public void verifyInitialAvailability() {
-        for (Location location : locationOverview) {
-            for (ChargingPoint point : location.getChargingPoints()) {
-                assertEquals(OperatingStatus.AVAILABLE, point.getOperatingStatus());
-            }
-        }
-    }
-
-    @Then("the Location overview is empty")
-    public void noLocations() { assertTrue(locationOverview.isEmpty()); }
-
-    @Then("the Location overview cannot be modified")
-    public void readOnlyLocations() { assertThrows(UnsupportedOperationException.class, () -> locationOverview.clear()); }
-
     @Given("Charging Point {string} with Charging Mode {string} exists at Location {string}")
-    public void existingPoint(String id, String mode, String name) { addPoint(id, mode, name); }
-
     @When("the Owner adds Charging Point {string} with Charging Mode {string} to Location {string}")
     public void addPoint(String id, String mode, String name) {
         locations.getLocation(name).addChargingPoint(id, ChargingMode.valueOf(mode));
     }
 
     @When("the Owner tries to add Charging Point {string} with Charging Mode {string} to Location {string}")
-    public void tryAddPoint(String id, String mode, String name) { attempt(() -> addPoint(id, mode, name)); }
+    public void tryAddPoint(String id, String mode, String name) {
+        attempt(() -> addPoint(id, mode, name));
+    }
 
     @Then("Charging Point {string} at Location {string} has Charging Mode {string}")
-    public void verifyMode(String id, String name, String mode) {
+    public void pointMode(String id, String name, String mode) {
         assertEquals(ChargingMode.valueOf(mode), locations.getLocation(name).getChargingPoint(id).getChargingMode());
     }
 
     @Then("Charging Point {string} at Location {string} has Operating Status {string}")
-    public void verifyStatus(String id, String name, String status) {
-        assertEquals(status(status), locations.getLocation(name).getChargingPoint(id).getOperatingStatus());
+    public void pointStatus(String id, String name, String expected) {
+        assertEquals(status(expected), locations.getLocation(name).getChargingPoint(id).getOperatingStatus());
     }
-
-    @Then("Location {string} contains {int} Charging Points")
-    public void pointsCount(String name, int count) { assertEquals(count, locations.getLocation(name).getChargingPoints().size()); }
 
     @Given("Charging Point {string} at Location {string} has been set to {string}")
     @When("the Owner sets Charging Point {string} at Location {string} to {string}")
-    public void setStatus(String id, String name, String status) {
-        locations.getLocation(name).getChargingPoint(id).setOperatingStatus(status(status));
+    public void setStatus(String id, String name, String value) {
+        locations.getLocation(name).getChargingPoint(id).setOperatingStatus(status(value));
     }
 
     @When("the Owner tries to set Charging Point {string} at Location {string} to {string}")
-    public void trySetStatus(String id, String name, String status) { attempt(() -> setStatus(id, name, status)); }
-
-    @Then("Charging Point {string} at Location {string} reports availability {string}")
-    public void verifyAvailable(String id, String name, String expected) {
-        assertEquals(Boolean.parseBoolean(expected), locations.getLocation(name).getChargingPoint(id).isAvailable());
+    public void tryStatus(String id, String name, String value) {
+        attempt(() -> setStatus(id, name, value));
     }
 
-    @Given("Customer {string} is registered")
-    public void registerCustomer(String name) { customers.registerCustomer(name); }
+    @Given("Customer {string} named {string} is registered")
+    @When("Customer {string} named {string} registers")
+    public void register(String id, String name) {
+        customers.registerCustomer(id, name);
+    }
 
-    @Given("the following Customers are registered:")
+    @When("Customer {string} named {string} tries to register")
+    public void tryRegister(String id, String name) {
+        attempt(() -> register(id, name));
+    }
+
     @When("the following Customers register:")
-    public void registerCustomers(DataTable table) {
-        expectedCustomers = new ArrayList<>();
-        for (Map<String, String> row : table.asMaps(String.class, String.class)) {
-            String name = row.get("Customer");
-            expectedCustomers.add(name.strip());
-            customers.registerCustomer(name);
+    public void registerTable(DataTable table) {
+        for (Map<String, String> row : table.asMaps()) {
+            register(row.get("Customer ID"), row.get("Name"));
         }
     }
 
-    @Then("exactly those {int} Customers are registered")
-    public void verifyRegistrations(int count) {
-        assertEquals(count, customers.getCustomers().size());
-        assertEquals(expectedCustomers, customers.getCustomers().stream().map(Customer::getName).toList());
+    @Given("the shared example Customers are registered")
+    public void exampleCustomers() {
+        ExampleData.registerCustomers(customers);
     }
 
-    @Then("every new Customer Account has a Balance of {string}")
-    public void verifyNewBalances(String balance) {
-        for (Customer customer : customers.getCustomers()) {
-            assertEquals(0, new BigDecimal(balance).compareTo(customer.getBalance()));
-        }
+    @Then("the registered Customers and their Customer Accounts are:")
+    public void registeredAccounts(DataTable table) {
+        compareCustomers(table, customers.getCustomers());
     }
-
-    @When("a Customer tries to register as {string}")
-    public void tryRegister(String name) { attempt(() -> customers.registerCustomer(name)); }
 
     @Then("{int} Customers are registered")
-    public void customerCount(int count) { assertEquals(count, customers.getCustomers().size()); }
-
-    @Then("Customer {string} has registered name {string}")
-    public void registeredName(String query, String expected) { assertEquals(expected, customers.getCustomer(query).getName()); }
-
-    @When("the Owner views registered Customers")
-    public void viewCustomers() { customerOverview = customers.getCustomers(); }
-
-    @Then("the Customer overview contains exactly the listed Customers in registration order")
-    public void verifyCustomerOverview() {
-        assertEquals(expectedCustomers, customerOverview.stream().map(Customer::getName).toList());
+    public void customerCount(int count) {
+        assertEquals(count, customers.getCustomers().size());
     }
 
-    @Then("the Customer overview is empty")
-    public void noCustomers() { assertTrue(customerOverview.isEmpty()); }
+    @Then("Customer {string} has Customer Account {string} with prepaid credit {string}")
+    public void account(String id, String accountId, String credit) {
+        var account = customers.getCustomer(id).getCustomerAccount();
+        assertEquals(accountId, account.getId());
+        assertEquals(0, account.getPrepaidCredit().compareTo(new BigDecimal(credit)));
+    }
 
-    @Then("the Customer overview cannot be modified")
-    public void readOnlyCustomers() { assertThrows(UnsupportedOperationException.class, () -> customerOverview.clear()); }
+    @Then("Customer {string} is named {string}")
+    public void customerName(String id, String name) {
+        assertEquals(name, customers.getCustomer(id).getName());
+    }
+
+    @When("the Owner views registered Customers")
+    public void viewCustomers() {
+        customerOverview = customers.getCustomers();
+    }
+
+    @Then("the Customer overview is:")
+    public void customerOverview(DataTable table) {
+        compareCustomers(table, customerOverview);
+    }
+
+    @Then("the Customer overview has no Customers")
+    public void emptyCustomers() {
+        assertTrue(customerOverview.isEmpty());
+    }
+
+    @Then("the request is refused because the Location already exists")
+    public void duplicateLocation() { refused(Reason.LOCATION_EXISTS); }
+    @Then("the request is refused because a Location name is required")
+    public void missingLocationName() { refused(Reason.LOCATION_NAME_REQUIRED); }
+    @Then("the request is refused because the Charging Point already exists")
+    public void duplicatePoint() { refused(Reason.POINT_EXISTS); }
+    @Then("the request is refused because the Location is unknown")
+    public void unknownLocation() { refused(Reason.LOCATION_NOT_FOUND); }
+    @Then("the request is refused because the Charging Point is Out of Order")
+    public void faultyPoint() { refused(Reason.POINT_OUT_OF_ORDER); }
+    @Then("the request is refused because the Charging Point is unknown")
+    public void unknownPoint() { refused(Reason.POINT_NOT_FOUND); }
+    @Then("the request is refused because the Customer identifier is already registered")
+    public void duplicateCustomer() { refused(Reason.CUSTOMER_EXISTS); }
+    @Then("the request is refused because a Customer name is required")
+    public void missingCustomerName() { refused(Reason.CUSTOMER_NAME_REQUIRED); }
+    @Then("the request is refused because a Customer identifier is required")
+    public void missingCustomerId() { refused(Reason.CUSTOMER_ID_REQUIRED); }
+
+    private void compareCustomers(DataTable expected, List<Customer> actual) {
+        List<List<String>> rows = actual.stream().map(customer -> List.of(customer.getId(), customer.getName(),
+                customer.getCustomerAccount().getId(), customer.getCustomerAccount().getPrepaidCredit().toPlainString())).toList();
+        assertEquals(expected.asLists().subList(1, expected.height()), rows);
+    }
+
+    private void refused(Reason expected) {
+        assertNotNull(rejection, "Expected the business request to be refused");
+        assertEquals(expected, rejection.getReason());
+    }
 
     private void attempt(Runnable operation) {
         rejection = null;
-        try { operation.run(); }
-        catch (IllegalArgumentException ex) { rejection = ex; }
+        try {
+            operation.run();
+        } catch (DomainException ex) {
+            rejection = ex;
+        }
     }
 
     private OperatingStatus status(String label) {
-        for (OperatingStatus status : OperatingStatus.values()) {
-            if (status.getLabel().equals(label)) { return status; }
-        }
-        throw new IllegalArgumentException("Unknown Operating Status in test: " + label);
+        return switch (label) {
+            case "Available" -> OperatingStatus.AVAILABLE;
+            case "Occupied" -> OperatingStatus.OCCUPIED;
+            case "Out of Order" -> OperatingStatus.OUT_OF_ORDER;
+            default -> throw new IllegalArgumentException("Unknown test fixture status: " + label);
+        };
     }
 }

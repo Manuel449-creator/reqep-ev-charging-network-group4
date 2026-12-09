@@ -1,4 +1,2 @@
-/**
- * Cucumber Step Definitions (test code) - one class per feature file / Epic.
- */
+/** Shared Cucumber vocabulary for the three static Epics, isolated per scenario. */
 package at.technikum.evcharging.steps;

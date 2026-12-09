@@ -1,82 +1,116 @@
-# Epic E-O1: Manage Network | IA6 static MVP
-# Source: Group 4 User Story Map and FA3; glossary term "Location" = station.
 @IA6 @E-O1
 Feature: Manage Network
   As Owner, I want to manage Locations and their Charging Points,
   so that the EV Charging Network is correctly represented and can grow.
 
   @O-01
-  Scenario: Create a Location
+  Scenario: Create a Location before installing its Charging Points
     When the Owner creates Location "Vienna Central"
-    Then Location "Vienna Central" exists without Charging Points
+    Then Location "Vienna Central" has 0 Charging Points
 
   @O-01 @error
-  Scenario: Reject a duplicate Location name
+  Scenario: Do not create the same Location twice
     Given Location "Vienna Central" exists
-    When the Owner tries to create Location " vienna central "
-    Then the operation is rejected with "Location already exists: vienna central"
-    And the EV Charging Network contains 1 Locations
+    When the Owner tries to create Location "VIENNA CENTRAL"
+    Then the request is refused because the Location already exists
+    And the EV Charging Network has 1 Locations
 
   @O-01 @error
-  Scenario: Reject an empty Location name
-    When the Owner tries to create Location "   "
-    Then the operation is rejected with "Location name must not be blank"
-    And the EV Charging Network contains 0 Locations
+  Scenario: A Location needs a name
+    When the Owner tries to create Location ""
+    Then the request is refused because a Location name is required
+    And the EV Charging Network has 0 Locations
 
   @O-02
-  Scenario: View all ten example Locations and their Charging Points
-    Given the following Locations and Charging Points exist:
-      | Location           | Charging Points |
-      | Vienna Central     | 2               |
-      | Vienna North       | 3               |
-      | Vienna South       | 4               |
-      | Vienna West        | 5               |
-      | Graz Central       | 2               |
-      | Linz Central       | 3               |
-      | Salzburg Central   | 4               |
-      | Innsbruck Central  | 5               |
-      | Klagenfurt Central | 2               |
-      | St Poelten Central | 3               |
+  Scenario: View all Locations with their explicitly specified Charging Points
+    Given the shared example EV Charging Network is configured
     When the Owner views all Locations
-    Then the Location overview contains exactly the listed Locations in creation order
-    And every listed Location has the specified number of Charging Points
-    And every listed Location has both AC and DC Charging Points
-    And all listed Charging Points are Available
+    Then the Location overview is:
+      | Location | Charging Point | Charging Mode | Operating Status |
+      | Vienna Central | CP-01 | AC | Available |
+      | Vienna Central | CP-02 | DC | Available |
+      | Vienna North | CP-01 | AC | Available |
+      | Vienna North | CP-02 | AC | Available |
+      | Vienna North | CP-03 | DC | Available |
+      | Vienna South | CP-01 | AC | Available |
+      | Vienna South | CP-02 | DC | Available |
+      | Vienna South | CP-03 | DC | Available |
+      | Vienna South | CP-04 | AC | Available |
+      | Vienna West | CP-01 | DC | Available |
+      | Vienna West | CP-02 | AC | Available |
+      | Vienna West | CP-03 | DC | Available |
+      | Vienna West | CP-04 | AC | Available |
+      | Vienna West | CP-05 | DC | Available |
+      | Graz Central | CP-01 | DC | Available |
+      | Graz Central | CP-02 | AC | Available |
+      | Linz Central | CP-01 | AC | Available |
+      | Linz Central | CP-02 | DC | Available |
+      | Linz Central | CP-03 | AC | Available |
+      | Salzburg Central | CP-01 | DC | Available |
+      | Salzburg Central | CP-02 | DC | Available |
+      | Salzburg Central | CP-03 | AC | Available |
+      | Salzburg Central | CP-04 | AC | Available |
+      | Innsbruck Central | CP-01 | AC | Available |
+      | Innsbruck Central | CP-02 | DC | Available |
+      | Innsbruck Central | CP-03 | AC | Available |
+      | Innsbruck Central | CP-04 | DC | Available |
+      | Innsbruck Central | CP-05 | AC | Available |
+      | Klagenfurt Central | CP-01 | AC | Available |
+      | Klagenfurt Central | CP-02 | DC | Available |
+      | St Poelten Central | CP-01 | DC | Available |
+      | St Poelten Central | CP-02 | AC | Available |
+      | St Poelten Central | CP-03 | DC | Available |
+    And the EV Charging Network has 10 Locations
+    And the Locations have the following Charging Point counts:
+      | Location | Charging Points |
+      | Vienna Central | 2 |
+      | Vienna North | 3 |
+      | Vienna South | 4 |
+      | Vienna West | 5 |
+      | Graz Central | 2 |
+      | Linz Central | 3 |
+      | Salzburg Central | 4 |
+      | Innsbruck Central | 5 |
+      | Klagenfurt Central | 2 |
+      | St Poelten Central | 3 |
 
   @O-02 @edge
-  Scenario: View an empty EV Charging Network
+  Scenario: View the EV Charging Network before the first Location is created
     When the Owner views all Locations
-    Then the Location overview is empty
+    Then the Location overview has no Locations
 
-  @O-02 @edge
-  Scenario: Viewing Locations does not allow callers to change the managed collection
+  @O-02
+  Scenario: A newly opened Location appears in the next overview
     Given Location "Vienna Central" exists
-    When the Owner views all Locations
-    Then the Location overview cannot be modified
-    And the EV Charging Network contains 1 Locations
+    When the Owner creates Location "Vienna North"
+    And the Owner views all Locations
+    Then the Location names in the overview are:
+      | Location |
+      | Vienna Central |
+      | Vienna North |
 
   @O-05
-  Scenario Outline: Add an AC or DC Charging Point to a Location
+  Scenario Outline: Install a Charging Point with a fixed Charging Mode
     Given Location "Vienna Central" exists
     When the Owner adds Charging Point "CP-01" with Charging Mode "<mode>" to Location "Vienna Central"
     Then Charging Point "CP-01" at Location "Vienna Central" has Charging Mode "<mode>"
     And Charging Point "CP-01" at Location "Vienna Central" has Operating Status "Available"
     Examples:
       | mode |
-      | AC   |
-      | DC   |
+      | AC |
+      | DC |
 
   @O-05 @error
-  Scenario: Reject a duplicate Charging Point identifier in the same Location
+  Scenario: Do not replace an installed Charging Point with a duplicate identifier
     Given Location "Vienna Central" exists
     And Charging Point "CP-01" with Charging Mode "AC" exists at Location "Vienna Central"
-    When the Owner tries to add Charging Point " cp-01 " with Charging Mode "DC" to Location "Vienna Central"
-    Then the operation is rejected with "Charging Point already exists: cp-01"
-    And Location "Vienna Central" contains 1 Charging Points
+    When the Owner tries to add Charging Point "CP-01" with Charging Mode "DC" to Location "Vienna Central"
+    Then the request is refused because the Charging Point already exists
+    And Location "Vienna Central" has 1 Charging Points
     And Charging Point "CP-01" at Location "Vienna Central" has Charging Mode "AC"
 
-  @O-05 @edge
-  Scenario: Charging Point identifiers are scoped to a Location
+  @O-05
+  Scenario: Two Locations can use the same local Charging Point identifier
     Given Location "Vienna Central" exists
     And Location "Vienna North" exists
     And Charging Point "CP-01" with Charging Mode "AC" exists at Location "Vienna Central"
@@ -85,32 +119,41 @@ Feature: Manage Network
     And Charging Point "CP-01" at Location "Vienna North" has Charging Mode "DC"
 
   @O-05 @error
-  Scenario: Reject adding a Charging Point to an unknown Location
+  Scenario: Charging Points cannot be installed at an unknown Location
     When the Owner tries to add Charging Point "CP-01" with Charging Mode "AC" to Location "Unknown"
-    Then the operation is rejected with "Unknown Location: Unknown"
-    And the EV Charging Network contains 0 Locations
+    Then the request is refused because the Location is unknown
+    And the EV Charging Network has 0 Locations
 
+  # In IA6 the Owner reports observed physical use or a fault. These updates do
+  # not start or bill Charging Sessions. Session-driven updates belong to IA7.
   @O-06
-  Scenario Outline: Update the Operating Status without changing the Charging Mode
+  Scenario Outline: Record observed use, release, repair or a fault
     Given Location "Vienna Central" exists
     And Charging Point "CP-01" with Charging Mode "DC" exists at Location "Vienna Central"
     And Charging Point "CP-01" at Location "Vienna Central" has been set to "<before>"
     When the Owner sets Charging Point "CP-01" at Location "Vienna Central" to "<after>"
     Then Charging Point "CP-01" at Location "Vienna Central" has Operating Status "<after>"
     And Charging Point "CP-01" at Location "Vienna Central" has Charging Mode "DC"
-    And Charging Point "CP-01" at Location "Vienna Central" reports availability "<available>"
     Examples:
-      | before       | after        | available |
-      | Available    | Occupied     | false     |
-      | Occupied     | Available    | true      |
-      | Available    | Out of Order | false     |
-      | Out of Order | Available    | true      |
-      | Occupied     | Out of Order | false     |
-      | Out of Order | Occupied     | false     |
+      | before | after |
+      | Available | Occupied |
+      | Occupied | Available |
+      | Available | Out of Order |
+      | Out of Order | Available |
+      | Occupied | Out of Order |
 
   @O-06 @error
-  Scenario: Reject a status update for an unknown Charging Point
+  Scenario: A faulty Charging Point must return to service before being occupied
+    Given Location "Vienna Central" exists
+    And Charging Point "CP-01" with Charging Mode "AC" exists at Location "Vienna Central"
+    And Charging Point "CP-01" at Location "Vienna Central" has been set to "Out of Order"
+    When the Owner tries to set Charging Point "CP-01" at Location "Vienna Central" to "Occupied"
+    Then the request is refused because the Charging Point is Out of Order
+    And Charging Point "CP-01" at Location "Vienna Central" has Operating Status "Out of Order"
+
+  @O-06 @error
+  Scenario: An unknown Charging Point cannot have its Operating Status changed
     Given Location "Vienna Central" exists
     When the Owner tries to set Charging Point "Unknown" at Location "Vienna Central" to "Occupied"
-    Then the operation is rejected with "Unknown Charging Point: Unknown"
-    And Location "Vienna Central" contains 0 Charging Points
+    Then the request is refused because the Charging Point is unknown
+    And Location "Vienna Central" has 0 Charging Points

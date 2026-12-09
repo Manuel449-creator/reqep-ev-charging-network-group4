@@ -1,0 +1,20 @@
+EV CHARGING NETWORK - GROUP 4
+Validation date: 2026-12-09
+
+Environment: Oracle OpenJDK 27.0.1.1; Java release target 21.
+Apache Maven 3.9.16 via Maven Wrapper 3.3.4.
+
+Reproduce from the project directory with a JDK 21+ selected:
+  ./mvnw clean test
+  ./mvnw compile exec:java
+
+Latest result:
+  Cucumber acceptance cases: 26 passed, 0 failed, 0 errors, 0 skipped.
+  JUnit domain integrity cases: 6 passed, 0 failed, 0 errors, 0 skipped.
+  Total: 32 passed.
+
+Main: 10 Locations, 33 Charging Points, 5 Customers and Customer Accounts.
+All static story demonstrations complete successfully.
+
+Surefire creates fresh machine-local reports in target/surefire-reports/.
+Build output and machine-specific XML reports are not part of the deliverable.

@@ -1,0 +1,117 @@
+---
+config:
+  look: classic
+  theme: base
+  class:
+    look: classic
+    hideEmptyMembersBox: true
+  themeCSS: '.node[id*="classId-ChargingMode"] > .divider:last-child, .node[id*="classId-OperatingStatus"] > .divider:last-child {display:none;}'
+---
+classDiagram
+direction TB
+class Main {
+  +main(String[] args) void
+}
+class LocationManager {
+  +createLocation(name) Location
+  +getLocation(name) Location
+  +getLocations() Location[]
+  +getNetworkStatus() NetworkStatus
+}
+class CustomerManager {
+  +registerCustomer(id, name) Customer
+  +getCustomer(id) Customer
+  +getCustomers() Customer[]
+}
+class Location {
+  -name : String
+  +addChargingPoint(id, mode) ChargingPoint
+  +getChargingPoint(id) ChargingPoint
+  +setPriceList(prices) void
+}
+class ChargingPoint {
+  -id : String
+  -chargingMode : ChargingMode
+  -operatingStatus : OperatingStatus
+  +setOperatingStatus(status) void
+  +isAvailable() boolean
+  +getLocation() Location
+}
+class ChargingMode {
+  <<enumeration>>
+  AC
+  DC
+}
+class OperatingStatus {
+  <<enumeration>>
+  AVAILABLE
+  OCCUPIED
+  OUT_OF_ORDER
+}
+class Customer {
+  -id : String
+  -name : String
+  +getCustomerAccount() CustomerAccount
+}
+class CustomerAccount {
+  -id : String
+  -prepaidCredit : BigDecimal
+  +topUp(amount, postedAt) TopUp
+  +getPrepaidCredit() BigDecimal
+  +startChargingSession(point, startedAt) ChargingSession
+  +endChargingSession(session, endedAt, chargedEnergy) void
+  +getLedger() Ledger
+}
+class PriceList {
+  -energyPriceAc : BigDecimal
+  -energyPriceDc : BigDecimal
+  -parkingPriceAc : BigDecimal
+  -parkingPriceDc : BigDecimal
+  +getEnergyPrice(mode) BigDecimal
+  +getParkingPrice(mode) BigDecimal
+}
+class NetworkStatus {
+  -capturedAt : Instant
+  +getLocations() Location[]
+  +getCurrentPriceList(location) PriceList
+  +getOperatingStatus(point) OperatingStatus
+}
+class Ledger {
+  +getEntriesByPostedAt() LedgerEntry[]
+  +getPrepaidCredit() BigDecimal
+}
+class LedgerEntry {
+  <<abstract>>
+  -postedAt : Instant
+  +getAmount() BigDecimal
+}
+class TopUp {
+  -amount : BigDecimal
+  +getAmount() BigDecimal
+}
+class ChargingSession {
+  -startedAt : Instant
+  -endedAt : Instant
+  -chargedEnergy : BigDecimal
+  -energyPriceAtStart : BigDecimal
+  -parkingPriceAtStart : BigDecimal
+  +getChargingDuration() Duration
+  +getChargingCost() BigDecimal
+  +getAmount() BigDecimal
+}
+Main "1" *-- "1" LocationManager
+Main "1" *-- "1" CustomerManager
+LocationManager "1" o-- "0..*" Location : registers
+CustomerManager "1" o-- "0..*" Customer : registers
+Location "1" *-- "0..*" ChargingPoint : installs
+Location "1" *-- "0..1" PriceList : current
+LocationManager ..> NetworkStatus : produces
+NetworkStatus --> "0..*" Location : reports
+ChargingPoint ..> ChargingMode
+ChargingPoint ..> OperatingStatus
+Customer "1" *-- "1" CustomerAccount
+CustomerAccount "1" *-- "1" Ledger
+Ledger "1" *-- "0..*" LedgerEntry
+LedgerEntry <|-- TopUp
+LedgerEntry <|-- ChargingSession
+ChargingSession "0..*" --> "1" ChargingPoint : uses

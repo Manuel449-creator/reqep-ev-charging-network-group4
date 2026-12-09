@@ -1,38 +1,49 @@
-# Epic E-C1: Get Started | C-01 is the static part of this Epic.
-# C-04/C-05 and all other dynamic/backlog stories belong to later iterations.
 @IA6 @E-C1
 Feature: Get Started
-  As Customer, I want to register a Customer Account,
+  As Customer, I want to register an identified Customer Account,
   so that I am allowed to use the EV Charging Network.
 
   @C-01
-  Scenario: Register five Customers with new prepaid Customer Accounts
+  Scenario: Register five Customers with individual prepaid Customer Accounts
     When the following Customers register:
-      | Customer      |
-      | Alex Morgan   |
-      | Sam Taylor    |
-      | Jamie Lee     |
-      | Robin Parker  |
-      | Casey Jordan  |
-    Then exactly those 5 Customers are registered
-    And every new Customer Account has a Balance of "0.00"
+      | Customer ID | Name |
+      | C001 | Alex Morgan |
+      | C002 | Sam Taylor |
+      | C003 | Jamie Lee |
+      | C004 | Robin Parker |
+      | C005 | Casey Jordan |
+    Then the registered Customers and their Customer Accounts are:
+      | Customer ID | Name | Customer Account | Prepaid credit |
+      | C001 | Alex Morgan | ACC-C001 | 0.00 |
+      | C002 | Sam Taylor | ACC-C002 | 0.00 |
+      | C003 | Jamie Lee | ACC-C003 | 0.00 |
+      | C004 | Robin Parker | ACC-C004 | 0.00 |
+      | C005 | Casey Jordan | ACC-C005 | 0.00 |
+
+  @C-01
+  Scenario: Different people can have the same name
+    Given Customer "C001" named "Alex Morgan" is registered
+    When Customer "C006" named "Alex Morgan" registers
+    Then 2 Customers are registered
+    And Customer "C001" has Customer Account "ACC-C001" with prepaid credit "0.00"
+    And Customer "C006" has Customer Account "ACC-C006" with prepaid credit "0.00"
 
   @C-01 @error
-  Scenario: Reject a duplicate Customer name
-    Given Customer "Alex Morgan" is registered
-    When a Customer tries to register as " alex morgan "
-    Then the operation is rejected with "Customer already exists: alex morgan"
+  Scenario: An existing Customer identifier cannot be registered again
+    Given Customer "C001" named "Alex Morgan" is registered
+    When Customer "C001" named "Sam Taylor" tries to register
+    Then the request is refused because the Customer identifier is already registered
     And 1 Customers are registered
+    And Customer "C001" is named "Alex Morgan"
 
   @C-01 @error
-  Scenario: Reject an empty Customer name
-    When a Customer tries to register as "   "
-    Then the operation is rejected with "Customer name must not be blank"
+  Scenario: Registration needs a Customer name
+    When Customer "C001" named "" tries to register
+    Then the request is refused because a Customer name is required
     And 0 Customers are registered
 
-  @C-01 @edge
-  Scenario: Trim a Customer name when registering
-    When the following Customers register:
-      | Customer      |
-      |  Alex Morgan  |
-    Then Customer "alex morgan" has registered name "Alex Morgan"
+  @C-01 @error
+  Scenario: Registration needs a Customer identifier
+    When Customer "" named "Alex Morgan" tries to register
+    Then the request is refused because a Customer identifier is required
+    And 0 Customers are registered

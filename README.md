@@ -1,68 +1,59 @@
-# EV Charging Network - REQEP Group 4
+# EV Charging Network - Group 4
 
-IA6 static MVP, prepared for review on 6 December 2026. **Nothing has been submitted to Moodle.**
+Requirements Engineering Project, WS 2026, FH Technikum Wien. A Java business-domain application developed with Gherkin acceptance criteria and Cucumber.
 
-Course: Requirements Engineering Project, WS 2026, FH Technikum Wien. Team: Konstantin Mikula, Christopher Schramme, Manuel Wagner.
+## Run
 
-## Run in IntelliJ IDEA
-
-Open this directory or `pom.xml` as a Maven project. Select a Java SDK 21 or newer. The existing project uses Oracle OpenJDK 27. Install/enable the Cucumber for Java, Gherkin and Mermaid plugins as needed.
-
-- **All Cucumber tests**: shared run configuration in `.run/`, or run `RunCucumberTest`.
-- **Main**: shared run configuration in `.run/`, or run `at.technikum.evcharging.Main`.
-- **Domain Model**: open `docs/domain-model/domain-model.md` in the Markdown preview or either `.mmd` source in the Mermaid editor.
-
-With Maven on the command line:
+Requires Java 21 or newer. Set `JAVA_HOME` to the selected JDK. Maven is provided by the Apache Maven Wrapper; the first execution needs an Internet connection to download Maven and dependencies.
 
 ```sh
-mvn clean test
-mvn compile exec:java
+./mvnw clean test
+./mvnw compile exec:java
 ```
 
-The first run downloads the Maven dependencies if they are not cached. Surefire writes test results to `target/surefire-reports/`. There is no GUI, database, authentication or external charging hardware.
+On Windows use `mvnw.cmd`. In IntelliJ IDEA, open `pom.xml` as a Maven project, select a Java SDK, and run `RunCucumberTest` or `Main`. Shared run configurations are in `.run/`.
 
-## Implemented IA6 scope
+## IA6: static MVP
 
-| Story | Epic / feature file | Behaviour |
-|---|---|---|
-| C-01 | E-C1 / ec1_get_started.feature | Register Customers with new prepaid Customer Accounts |
-| O-01 | E-O1 / eo1_manage_network.feature | Create a Location |
-| O-02 | E-O1 / eo1_manage_network.feature | View all Locations |
-| O-05 | E-O1 / eo1_manage_network.feature | Add AC/DC Charging Points to a Location |
-| O-06 | E-O1 / eo1_manage_network.feature | Update the Operating Status of a Charging Point |
-| O-14 | E-O4 / eo4_manage_customers.feature | View registered Customers |
+| Story | Functionality | Acceptance cases |
+|---|---|---:|
+| C-01 | Register Customers and identified Customer Accounts; allow equal names | 5 |
+| O-01 | Create Locations | 3 |
+| O-02 | View Locations and installed Charging Points | 3 |
+| O-05 | Add AC/DC Charging Points | 5 |
+| O-06 | Record Operating Status and reject invalid fault-to-occupancy changes | 7 |
+| O-14 | View registered Customers and Customer Account identifiers | 3 |
 
-25 executable Cucumber cases pass, including Scenario Outline examples. Every static User Story has at least two cases. The feature data contains **10 Locations, 2 to 5 Charging Points per Location (33 total), and 5 Customers**. Main creates the same example network, shows every static story and demonstrates the duplicate safeguard independently of test code.
+The 26 Cucumber cases are grouped by Epic in three feature files and tagged with the original story IDs. Six JUnit tests cover collection integrity and input validation. The feature data explicitly specifies 10 Locations with 2 to 5 Charging Points each (33 total), including every Charging Point ID, Charging Mode and initial Operating Status. Five example Customers have individual Customer Accounts. `Main` and the test suite load the same example-data files.
 
-Glossary, story IDs and Epic structure follow the submissions from 25 November. The canonical term for a charging station is **Location**. All eight Epic feature files remain in place; five describe later work and intentionally have no IA6 scenarios.
+No GUI, database, authentication or external charging hardware is required for this course iteration.
 
-## Design and assumptions
+## Structure
 
-The business classes are `Location`, `ChargingPoint`, `Customer`, `ChargingMode`, `OperatingStatus`, with `LocationManager`, `CustomerManager` and `Main`. `Names` is a small validation utility. The new Customer Account starts at EUR 0.00. Top-ups, pricing, Charging Sessions, Network Status and Ledger functionality are planned for IA7, in line with the existing iteration split.
+- `src/main/java/at/technikum/evcharging/model/`: business objects and management classes. Package-scoped constructors enforce creation through the managers and owning aggregates.
+- `src/main/java/at/technikum/evcharging/support/`: validation and typed business rejection reasons.
+- `src/main/java/at/technikum/evcharging/demo/`: loader for the shared example data.
+- `src/main/resources/examples/`: explicit shared network and Customer data.
+- `src/test/resources/at/technikum/evcharging/features/`: English Gherkin specifications.
+- `src/test/java/at/technikum/evcharging/steps/`: shared scenario vocabulary, isolated per scenario.
+- `src/test/java/at/technikum/evcharging/model/`: technical integrity tests.
+- `docs/domain-model/`: complete one-page MVP domain model, editable Mermaid source and domain rules.
+- `docs/submitted/`: original Glossary, User Story Map and User Stories.
+- `docs/validation/TEST-RESULTS.txt`: reproducible commands and latest test totals.
 
-Names and Charging Point IDs are trimmed and compared case-insensitively. Customer names are unique in this name-based in-memory MVP. Charging Point IDs are unique only within their Location. A new Location may be empty while it is being configured; the sample counts do not impose an upper limit on future growth. The Owner can explicitly set any of the three defined Operating Status values. Collection membership is returned as read-only insertion-ordered snapshots.
+## Domain decisions
 
-See `docs/domain-model/domain-model.md` and the two-page PDF for the implemented model and the clearly marked IA7 design proposal. The original Modelio PDF is preserved for the final presentation's design reflection.
+`Location` is the canonical Glossary term for a charging station. Customer ID is unique; Customer names may repeat. Registration creates one Customer Account with its own ID and zero prepaid credit. Charging Point IDs are unique within their owning Location. A new Location may be empty during configuration; the example quantities do not limit future growth.
 
-## Validation
+In IA6 the Owner records the physical Operating Status. This is not a Charging Session and does not bill credit. Out of Order must return to Available before it can become Occupied. Session-driven state changes, Price Lists, Network Status and Ledger operations belong to IA7. Their complete design remains visible in the [domain model](docs/domain-model/domain-model.md).
 
-Verified locally with Oracle OpenJDK 27.0.1.1, Maven, Cucumber 8.1.0, JUnit 6.1.3, Java release target 21. Acceptance cases were written first: 25 undefined cases in the initial run, then 25 passing cases after implementation. No scenarios are skipped and an empty suite is an error.
+## Requirements and collaboration
 
-See `docs/validation/` for the before/after logs, Surefire report and Main output. The logs show the local test-first cycle; they do not represent earlier team development history. This revision was prepared with AI assistance and is awaiting the user's and team's review.
-
-## Collaboration and deliverables
-
-- Public repository: https://github.com/Manuel449-creator/reqep-ev-charging-network-group4
+- Repository: https://github.com/Manuel449-creator/reqep-ev-charging-network-group4
 - Kanban board: https://github.com/users/Manuel449-creator/projects/2
-- GitHub access verified on 6 December: `RobertJonasFH`, `wi25b019`, `wi25b065` are collaborators.
-- The board contains all 32 story issues and prioritizes the six static stories in Ready. This revision is published on the `codex/ia6-static-mvp-review` branch for review. The board remains as observed before integration.
-- The original IntelliJ project already has a Git mapping and the repository remote configured. This source archive can be opened directly as a separate review copy.
-- **FA4**: repository URL prepared in `docs/FA4-submission.txt`.
-- **FA5**: `docs/domain-model/Domain-Model_Group4.pdf` plus editable Mermaid sources.
-- **IA6**: `Project-MVP1_Group4.zip`.
+- Requirements: [Glossary](docs/glossary.md), [Epics and User Stories](docs/epics-user-stories.md), [scope checklist](docs/anforderungen-checkliste.md).
+- Team: Konstantin Mikula, Christopher Schramme, Manuel Wagner.
 
-FA4, FA5 and IA6 are due **9 December 2026, 23:59 Europe/Vienna**. IA7 is due 11 January 2027; FA8-FA10 are due 25 January 2027. Later deliverables are not implemented in this IA6 review copy.
+GitHub issues identify the work items. Their state records integration of the corresponding implementation. Commit authorship reflects the actual repository history; the project does not require each member to have a separate commit. Personal contribution and AI-tool use are reflection topics for the final presentation.
 
-## Team workflow
-
-Backlog -> Ready -> In progress -> In review -> Done. Pick a story, create a feature branch, define acceptance criteria, implement the business logic and steps, extend Main, and request a teammate's review. Do not mark the online stories Done until the team has reviewed and integrated this copy.
+FA4, FA5 and IA6 are due 9 December 2026. Dynamic MVP functionality follows in IA7; remaining requirements, edge cases and the final presentation follow in FA8-FA10.

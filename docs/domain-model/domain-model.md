@@ -1,53 +1,46 @@
-# Domain Model - Group 4
+# EV Charging Network - Domain Model
 
-## Implemented IA6 model
+The diagram describes the complete MVP target design. IA6 implements Locations, Charging Points, Customers, Customer Accounts and their management classes. Pricing, Network Status, Charging Sessions and Ledger operations follow in IA7.
 
 ```mermaid
+---
+config:
+  look: classic
+  theme: base
+  class:
+    look: classic
+    hideEmptyMembersBox: true
+  themeCSS: '.node[id*="classId-ChargingMode"] > .divider:last-child, .node[id*="classId-OperatingStatus"] > .divider:last-child {display:none;}'
+---
 classDiagram
 direction TB
 class Main {
-  -LocationManager locationManager
-  -CustomerManager customerManager
-  +main(String[] args)$ void
-  -runDemo() void
+  +main(String[] args) void
 }
 class LocationManager {
-  -Map~String,Location~ locations
-  +createLocation(String name) Location
-  +getLocation(String name) Location
-  +getLocations() List~Location~
+  +createLocation(name) Location
+  +getLocation(name) Location
+  +getLocations() Location[]
+  +getNetworkStatus() NetworkStatus
 }
 class CustomerManager {
-  -Map~String,Customer~ customers
-  +registerCustomer(String name) Customer
-  +getCustomer(String name) Customer
-  +getCustomers() List~Customer~
+  +registerCustomer(id, name) Customer
+  +getCustomer(id) Customer
+  +getCustomers() Customer[]
 }
 class Location {
-  -String name
-  -Map~String,ChargingPoint~ chargingPoints
-  +Location(String name)
-  +getName() String
-  +addChargingPoint(String id, ChargingMode mode) ChargingPoint
-  +getChargingPoint(String id) ChargingPoint
-  +getChargingPoints() List~ChargingPoint~
-}
-class Customer {
-  -String name
-  -BigDecimal balance
-  +Customer(String name)
-  +getName() String
-  +getBalance() BigDecimal
+  -name : String
+  +addChargingPoint(id, mode) ChargingPoint
+  +getChargingPoint(id) ChargingPoint
+  +setPriceList(prices) void
 }
 class ChargingPoint {
-  -String id
-  -ChargingMode chargingMode
-  -OperatingStatus operatingStatus
-  +getId() String
-  +getChargingMode() ChargingMode
-  +getOperatingStatus() OperatingStatus
-  +setOperatingStatus(OperatingStatus status) void
+  -id : String
+  -chargingMode : ChargingMode
+  -operatingStatus : OperatingStatus
+  +setOperatingStatus(status) void
   +isAvailable() boolean
+  +getLocation() Location
 }
 class ChargingMode {
   <<enumeration>>
@@ -60,96 +53,97 @@ class OperatingStatus {
   OCCUPIED
   OUT_OF_ORDER
 }
-Main "1" *-- "1" LocationManager
-Main "1" *-- "1" CustomerManager
-LocationManager "1" *-- "0..*" Location : locations
-CustomerManager "1" o-- "0..*" Customer : customers
-Location "1" *-- "0..*" ChargingPoint : chargingPoints
-ChargingPoint ..> ChargingMode : fixed type
-ChargingPoint ..> OperatingStatus : current state
-```
-
-## Planned IA7 extensions
-
-These classes and operations are a design proposal for the next iteration, not implemented IA6 functionality. The Location and Customer boxes show only the additional members.
-
-```mermaid
-classDiagram
-direction TB
-class Location {
-  <<IA7 extension>>
-  -PriceList priceList
-  +setPriceList(PriceList priceList) void
-  +getPriceList() PriceList
+class Customer {
+  -id : String
+  -name : String
+  +getCustomerAccount() CustomerAccount
+}
+class CustomerAccount {
+  -id : String
+  -prepaidCredit : BigDecimal
+  +topUp(amount, postedAt) TopUp
+  +getPrepaidCredit() BigDecimal
+  +startChargingSession(point, startedAt) ChargingSession
+  +endChargingSession(session, endedAt, chargedEnergy) void
+  +getLedger() Ledger
 }
 class PriceList {
-  <<planned IA7>>
-  -BigDecimal energyPriceAc
-  -BigDecimal energyPriceDc
-  -BigDecimal parkingPriceAc
-  -BigDecimal parkingPriceDc
-  +getEnergyPrice(ChargingMode mode) BigDecimal
-  +getParkingPrice(ChargingMode mode) BigDecimal
+  -energyPriceAc : BigDecimal
+  -energyPriceDc : BigDecimal
+  -parkingPriceAc : BigDecimal
+  -parkingPriceDc : BigDecimal
+  +getEnergyPrice(mode) BigDecimal
+  +getParkingPrice(mode) BigDecimal
 }
-class Customer {
-  <<IA7 extension>>
-  -List~LedgerEntry~ ledger
-  +topUp(BigDecimal amount) void
-  +startChargingSession(Location location, ChargingPoint point) ChargingSession
-  +endChargingSession(ChargingSession session, BigDecimal energy, int minutes) void
-  +getLedger() List~LedgerEntry~
+class NetworkStatus {
+  -capturedAt : Instant
+  +getLocations() Location[]
+  +getCurrentPriceList(location) PriceList
+  +getOperatingStatus(point) OperatingStatus
+}
+class Ledger {
+  +getEntriesByPostedAt() LedgerEntry[]
+  +getPrepaidCredit() BigDecimal
 }
 class LedgerEntry {
-  <<abstract, planned IA7>>
-  -LocalDateTime timestamp
-  +getTimestamp() LocalDateTime
+  <<abstract>>
+  -postedAt : Instant
   +getAmount() BigDecimal
 }
 class TopUp {
-  <<planned IA7>>
-  -BigDecimal amount
+  -amount : BigDecimal
   +getAmount() BigDecimal
 }
 class ChargingSession {
-  <<planned IA7>>
-  -Location location
-  -ChargingPoint chargingPoint
-  -BigDecimal energyPrice
-  -BigDecimal parkingPrice
-  -BigDecimal chargedEnergy
-  -int chargingDuration
+  -startedAt : Instant
+  -endedAt : Instant
+  -chargedEnergy : BigDecimal
+  -energyPriceAtStart : BigDecimal
+  -parkingPriceAtStart : BigDecimal
+  +getChargingDuration() Duration
   +getChargingCost() BigDecimal
   +getAmount() BigDecimal
 }
-class ChargingPoint {
-  <<existing IA6>>
-}
-Location "1" *-- "0..1" PriceList : current prices
-Customer "1" o-- "0..*" LedgerEntry : Ledger
+Main "1" *-- "1" LocationManager
+Main "1" *-- "1" CustomerManager
+LocationManager "1" o-- "0..*" Location : registers
+CustomerManager "1" o-- "0..*" Customer : registers
+Location "1" *-- "0..*" ChargingPoint : installs
+Location "1" *-- "0..1" PriceList : current
+LocationManager ..> NetworkStatus : produces
+NetworkStatus --> "0..*" Location : reports
+ChargingPoint ..> ChargingMode
+ChargingPoint ..> OperatingStatus
+Customer "1" *-- "1" CustomerAccount
+CustomerAccount "1" *-- "1" Ledger
+Ledger "1" *-- "0..*" LedgerEntry
 LedgerEntry <|-- TopUp
 LedgerEntry <|-- ChargingSession
-ChargingSession "0..*" --> "1" Location
-ChargingSession "0..*" --> "1" ChargingPoint
+ChargingSession "0..*" --> "1" ChargingPoint : uses
 ```
 
-## Design decisions
+## Domain rules and relationships
 
-- `Location` is the canonical Glossary term for a charging station.
-- A newly created Location may have zero Charging Points during configuration. The supplied network has 10 Locations with 2 to 5 Charging Points each (33 in total). These example counts are not a permanent growth limit.
-- Charging Point identifiers are unique within their Location. A Charging Point is created by its Location and cannot be moved between Locations.
-- Location and Customer names are unique in their respective managers, ignoring leading/trailing whitespace and case. This follows the original name-based model; production Customer identities would need separate identifiers.
-- Every new Charging Point is Available. Its Charging Mode is fixed. IA6 permits the Owner to set any of the three defined Operating Status values; automatic session-driven transitions follow in IA7.
-- The Customer Account is represented by Customer fields. A new account starts with a Balance of EUR 0.00; financial operations and Ledger entries follow in IA7.
-- Managers return read-only snapshots of collection membership in insertion order. Domain object status remains mutable through its dedicated method.
-- Composition: Main owns its managers, LocationManager owns Locations, and Location owns Charging Points. Aggregation: CustomerManager manages Customers. The IA7 plan adds LedgerEntry generalization and ChargingSession associations.
-- The IA7 design will snapshot the applicable energy and parking prices at the start of a Charging Session. Charged Energy uses BigDecimal to avoid binary rounding in money calculations. Charging Cost = energy x energy price + minutes x parking price.
-- The original Modelio export is retained as `Domain-Model_Group4-original-modelio.pdf` for the final presentation's design reflection.
-- `Names` is a validation utility, not a business domain object, and is omitted from the domain diagram.
+- **Location** is the Glossary term for a charging station. A Location can temporarily have no Charging Points while it is being configured. Charging Point IDs are unique within a Location; each Charging Point knows exactly one owning Location.
+- Both managers are registries (aggregation). Composition expresses exclusive ownership: Location owns Charging Points; Customer owns its Customer Account; Customer Account owns Ledger; Ledger owns its entries. A LedgerEntry cannot be shared between accounts. Main creates its two managers.
+- Customer ID identifies a Customer; names may repeat. Registration creates one identified Customer Account. New prepaid credit is zero. Location and Customer constructors are package-scoped; the management classes handle creation and uniqueness. Management classes share the model package for this access boundary.
+- A Charging Point has a fixed Charging Mode and starts Available. IA6 allows the Owner to record observed physical use or a fault. Out of Order must transition to Available before Occupied. These observations do not create or bill a Charging Session.
+- **IA7 start preconditions:** Customer Account has positive prepaid credit; Charging Point is Available; its Location has a Price List. A Location without a Price List may be configured but cannot be used for a Charging Session. Starting captures the applicable energy/parking prices and changes Available to Occupied.
+- **IA7 time semantics:** startedAt and endedAt are instants of the Charging Session. Charging Duration is derived from these instants, not supplied independently. postedAt is the accounting/posting time for sorting the Ledger. An ongoing Charging Session has no endedAt yet. The billing policy for fractions of a minute must be agreed before IA7 implementation.
+- **IA7 settlement:** Charging Cost is Charged Energy times the captured energy price plus derived Charging Duration times the captured parking price. Settlement reduces prepaid credit and posts the Charging Session to the account's Ledger. Ending releases the point to Available unless a fault requires it to remain Out of Order.
+- A ChargingSession references only its ChargingPoint. The Location is obtained through that point, avoiding contradictory Location/point arguments. The price snapshots remain unchanged when the current Price List changes.
+- Network Status reports current Location-specific prices and every Charging Point's Operating Status at capturedAt. It is an informational snapshot, not another owner of those objects.
+- Main and the test suite use the same explicit example-data files. Example quantities are test fixtures and do not belong to the domain model.
 
-## Traceability
+## Scope and traceability
 
-| Story | Implemented classes |
-|---|---|
-| O-01, O-02 | Main, LocationManager, Location |
-| O-05, O-06 | Location, ChargingPoint, ChargingMode, OperatingStatus |
-| C-01, O-14 | Main, CustomerManager, Customer |
+| Scope | Story IDs | Model elements |
+|---|---|---|
+| IA6 | O-01, O-02 | LocationManager, Location, Main |
+| IA6 | O-05, O-06 | ChargingPoint, ChargingMode, OperatingStatus |
+| IA6 | C-01, O-14 | CustomerManager, Customer, CustomerAccount |
+| IA7 | C-08, O-12 | NetworkStatus, LocationManager |
+| IA7 | O-08 | PriceList, Location |
+| IA7 | C-04, C-05, C-10, C-12, C-13, C-15, O-16 | CustomerAccount, Ledger, LedgerEntry, TopUp, ChargingSession |
+
+The original Modelio export is retained in `history/` as design history. The current model is maintained in Mermaid.

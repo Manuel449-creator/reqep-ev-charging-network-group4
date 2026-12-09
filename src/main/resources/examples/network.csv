@@ -1,0 +1,34 @@
+Location,Charging Point,Charging Mode,Operating Status
+Vienna Central,CP-01,AC,Available
+Vienna Central,CP-02,DC,Available
+Vienna North,CP-01,AC,Available
+Vienna North,CP-02,AC,Available
+Vienna North,CP-03,DC,Available
+Vienna South,CP-01,AC,Available
+Vienna South,CP-02,DC,Available
+Vienna South,CP-03,DC,Available
+Vienna South,CP-04,AC,Available
+Vienna West,CP-01,DC,Available
+Vienna West,CP-02,AC,Available
+Vienna West,CP-03,DC,Available
+Vienna West,CP-04,AC,Available
+Vienna West,CP-05,DC,Available
+Graz Central,CP-01,DC,Available
+Graz Central,CP-02,AC,Available
+Linz Central,CP-01,AC,Available
+Linz Central,CP-02,DC,Available
+Linz Central,CP-03,AC,Available
+Salzburg Central,CP-01,DC,Available
+Salzburg Central,CP-02,DC,Available
+Salzburg Central,CP-03,AC,Available
+Salzburg Central,CP-04,AC,Available
+Innsbruck Central,CP-01,AC,Available
+Innsbruck Central,CP-02,DC,Available
+Innsbruck Central,CP-03,AC,Available
+Innsbruck Central,CP-04,DC,Available
+Innsbruck Central,CP-05,AC,Available
+Klagenfurt Central,CP-01,AC,Available
+Klagenfurt Central,CP-02,DC,Available
+St Poelten Central,CP-01,DC,Available
+St Poelten Central,CP-02,AC,Available
+St Poelten Central,CP-03,DC,Available

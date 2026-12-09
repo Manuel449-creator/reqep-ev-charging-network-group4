@@ -1,5 +1,8 @@
-# Domain Model Diagram (FA5)
+# Domain Model (FA5)
 
-`Domain-Model_Group4.pdf` is the current two-page domain model: implemented IA6 classes and planned IA7 extensions. Source: `domain-model.md`, `domain-model-ia6.mmd`, and `domain-model-ia7-plan.mmd`. Mermaid was used at the user's request instead of Modelio.
+- `Domain-Model_Group4.pdf`: complete MVP target design on one page.
+- `domain-model.mmd`: editable Mermaid source.
+- `domain-model.md`: diagram, domain rules, relationship rationale and iteration scope.
+- `history/`: previous Modelio and Mermaid versions for design comparison.
 
-The original Modelio export is preserved as `Domain-Model_Group4-original-modelio.pdf`. The updated model corrects the Charging Point cardinality to 0..* during Location configuration, documents the name-based identity assumption, and distinguishes implemented operations from future design.
+The IA6 implementation covers the static model; IA7 behavior is described in the target design and scope table.

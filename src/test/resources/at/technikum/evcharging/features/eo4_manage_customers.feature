@@ -1,29 +1,31 @@
-# Epic E-O4: Manage Customers | O-14 is the static part of this Epic.
 @IA6 @E-O4
 Feature: Manage Customers
-  As Owner, I want to view registered Customers,
-  so that I know who uses my EV Charging Network.
+  As Owner, I want to view registered Customers and their Customer Account identifiers,
+  so that I know who uses the EV Charging Network.
 
   @O-14
   Scenario: View all five registered Customers
-    Given the following Customers are registered:
-      | Customer     |
-      | Alex Morgan  |
-      | Sam Taylor   |
-      | Jamie Lee    |
-      | Robin Parker |
-      | Casey Jordan |
+    Given the shared example Customers are registered
     When the Owner views registered Customers
-    Then the Customer overview contains exactly the listed Customers in registration order
+    Then the Customer overview is:
+      | Customer ID | Name | Customer Account | Prepaid credit |
+      | C001 | Alex Morgan | ACC-C001 | 0.00 |
+      | C002 | Sam Taylor | ACC-C002 | 0.00 |
+      | C003 | Jamie Lee | ACC-C003 | 0.00 |
+      | C004 | Robin Parker | ACC-C004 | 0.00 |
+      | C005 | Casey Jordan | ACC-C005 | 0.00 |
 
   @O-14 @edge
-  Scenario: View Customers before anyone has registered
+  Scenario: View Customers before the first Registration
     When the Owner views registered Customers
-    Then the Customer overview is empty
+    Then the Customer overview has no Customers
 
-  @O-14 @edge
-  Scenario: Viewing Customers does not allow callers to remove registrations
-    Given Customer "Alex Morgan" is registered
-    When the Owner views registered Customers
-    Then the Customer overview cannot be modified
-    And 1 Customers are registered
+  @O-14
+  Scenario: A newly registered Customer appears in the next overview
+    Given Customer "C001" named "Alex Morgan" is registered
+    When Customer "C002" named "Sam Taylor" registers
+    And the Owner views registered Customers
+    Then the Customer overview is:
+      | Customer ID | Name | Customer Account | Prepaid credit |
+      | C001 | Alex Morgan | ACC-C001 | 0.00 |
+      | C002 | Sam Taylor | ACC-C002 | 0.00 |

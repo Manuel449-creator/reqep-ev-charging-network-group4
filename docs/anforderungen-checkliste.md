@@ -1,52 +1,43 @@
-# Requirements checklist - review copy, 6 December 2026
+# Requirements checklist
 
-## FA4 - GitHub Project Collaboration Base
+## FA4 - Collaboration base
 
-| Requirement | Evidence / status |
+| Requirement | Project element |
 |---|---|
-| Public repository | Existing repository verified in Chrome |
-| Invite team and lecturer | RobertJonasFH, wi25b019, wi25b065 are collaborators |
-| Kanban project | Existing Project 2 with Backlog, Ready, In progress, In review, Done |
-| All User Stories | 32 story issues from Group 4 FA3; original IDs preserved |
-| Prioritize stories | Six IA6 stories are in Ready |
-| Link IntelliJ | Original local project has Git origin and `.idea/vcs.xml`; board issue 34 is Done |
-| Moodle text | `FA4-submission.txt` prepared; not submitted |
+| Public repository | Manuel449-creator/reqep-ev-charging-network-group4 |
+| Team and lecturer access | Existing repository collaborators |
+| Kanban board | Project 2: Backlog, Ready, In progress, In review, Done |
+| All User Stories | 32 story issues retaining C-xx / O-xx IDs |
+| Priorities | Static MVP stories identified for IA6 |
+| IntelliJ / Git | Maven project, shared run configurations and Git remote |
+| Repository URL | `FA4-submission.txt` |
 
-## FA5 - Domain Model Diagram
+## FA5 - Domain model
 
-| Requirement | Evidence / status |
+| Requirement | Project element |
 |---|---|
-| Attributes, methods, cardinalities | Updated Mermaid UML class diagrams |
-| Managers and Main | Included on page 1 |
-| Composition, aggregation, association, generalization | Across the implemented model and planned IA7 extension |
-| Editable source and PDF | `docs/domain-model/` |
-| Terminology | Group 4 Glossary; Location = charging station |
-| Tool | Mermaid instead of Modelio, as requested by user |
-| Moodle | Not submitted |
+| Complete MVP model | One diagram in `domain-model/Domain-Model_Group4.pdf` |
+| Attributes, methods and relationships | Domain-level fields and operations, cardinalities and ownership |
+| Managers and Main | LocationManager, CustomerManager, Main |
+| Glossary consistency | Customer Account, Network Status, Price List, Ledger and remaining domain terms included |
+| Editable model | `domain-model/domain-model.mmd` |
+| Domain rules and scope | `domain-model/domain-model.md` |
+| Original design | Original Modelio export retained in `domain-model/history/` |
 
-## IA6 - BDD static MVP
+## IA6 - Static MVP
 
-| Story | Executed cases | Result |
-|---|---:|---|
-| C-01 Registration | 4 | Pass |
-| O-01 Create Location | 3 | Pass |
-| O-02 View Locations | 3 | Pass |
-| O-05 Add Charging Point | 5 | Pass |
-| O-06 Update Operating Status | 7 | Pass |
-| O-14 View Customers | 3 | Pass |
-| Total | 25 | 0 failures, 0 errors, 0 skipped |
+| Criterion | Coverage |
+|---|---|
+| At least two cases per static story | C-01: 5; O-01: 3; O-02: 3; O-05: 5; O-06: 7; O-14: 3 |
+| 10 Locations, 2-5 Charging Points each | 33 explicitly identified Charging Points and modes in E-O1 |
+| 5 Customers | Identified Customers and Customer Accounts in E-C1 / E-O4 |
+| Shared examples | Main and scenarios load `src/main/resources/examples/` |
+| Java implementation | Domain objects, management classes, typed errors and step definitions |
+| Independent demonstration | Main exercises all six static stories |
+| Technical integrity | Six JUnit cases outside the business specifications |
+| Reproducible build | Maven Wrapper, JDK 21+ |
+| Validation | 26 Cucumber + 6 JUnit cases; commands and results in `validation/TEST-RESULTS.txt` |
 
-- Feature files grouped by the original Epics, with story tags.
-- Ten named Locations, 2 to 5 Charging Points each, both AC/DC, 33 Charging Points total.
-- Five fictional example Customers with new prepaid Customer Accounts.
-- Java step definitions call the domain and management classes and assert outcomes.
-- Main independently demonstrates all six static stories.
-- Test-first cycle captured in `docs/validation/`: undefined -> implemented and passing.
-- Suite fails if no tests are found.
-- Maven/IntelliJ project archive prepared; not submitted.
+## Later scope
 
-## Later iterations
-
-IA7: dynamic MVP (C-04, C-05, C-08, C-10, C-12, C-13, C-15, O-08, O-12, O-16) remains open. FA8-FA10 (final story map, complete release, presentation) remain open. The five future Epic files contain no executable scenarios yet. The dynamic classes in the FA5 model are a design proposal and are not claimed as implemented.
-
-The current copy is published on the `codex/ia6-static-mvp-review` branch and is awaiting review. Nothing has been uploaded to or submitted in Moodle.
+IA7 implements pricing, Top-ups, Charging Sessions, Network Status and Ledger functionality. `requirements/future-epics.md` maps the corresponding story IDs. The full MVP domain design includes these concepts; only the static IA6 behavior is claimed as implemented here.
