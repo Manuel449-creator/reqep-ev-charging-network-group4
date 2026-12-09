@@ -26,7 +26,7 @@ public class Location {
         if (findChargingPoint(id) != null) {
             throw new IllegalArgumentException("Charging Point " + id.strip() + " already exists at " + name);
         }
-        ChargingPoint point = new ChargingPoint(id.strip(), mode, this);
+        ChargingPoint point = new ChargingPoint(id.strip(), mode);
         chargingPoints.add(point);
         return point;
     }

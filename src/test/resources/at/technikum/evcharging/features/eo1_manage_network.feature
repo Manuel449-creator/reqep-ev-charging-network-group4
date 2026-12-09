@@ -125,8 +125,6 @@ Feature: Manage Network
 
   # In IA6 the Owner records the observed physical status of a Charging Point.
   # These updates do not start or bill Charging Sessions (IA7).
-  # Team assumption, not stated in the Customer Needs: a Charging Point that is
-  # Out of Order must be repaired (Available) before it can be Occupied.
   @O-06
   Scenario Outline: Record observed use, release, repair or a fault
     Given Location "Vienna Central" exists
@@ -142,15 +140,7 @@ Feature: Manage Network
       | Available | Out of Order |
       | Out of Order | Available |
       | Occupied | Out of Order |
-
-  @O-06 @error
-  Scenario: A faulty Charging Point must return to service before being occupied
-    Given Location "Vienna Central" exists
-    And Charging Point "CP-01" with Charging Mode "AC" exists at Location "Vienna Central"
-    And Charging Point "CP-01" at Location "Vienna Central" has been set to "Out of Order"
-    When the Owner tries to set Charging Point "CP-01" at Location "Vienna Central" to "Occupied"
-    Then the request is refused with "Charging Point CP-01 is Out of Order and must be Available before it can be Occupied"
-    And Charging Point "CP-01" at Location "Vienna Central" has Operating Status "Out of Order"
+      | Out of Order | Occupied |
 
   @O-06 @error
   Scenario: An unknown Charging Point cannot have its Operating Status changed
