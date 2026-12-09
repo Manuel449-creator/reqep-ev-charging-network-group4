@@ -22,57 +22,56 @@ Feature: Manage Network
     And the EV Charging Network has 0 Locations
 
   @O-02
-  Scenario: View all Locations with their explicitly specified Charging Points
-    Given the shared example EV Charging Network is configured
+  Scenario: View the example network of 10 Locations with 2 to 5 Charging Points each
+    Given the Owner has installed the following Charging Points:
+      | Location           | Charging Point | Charging Mode |
+      | Vienna Central     | CP-01          | AC            |
+      | Vienna Central     | CP-02          | DC            |
+      | Vienna North       | CP-01          | AC            |
+      | Vienna North       | CP-02          | AC            |
+      | Vienna North       | CP-03          | DC            |
+      | Vienna South       | CP-01          | AC            |
+      | Vienna South       | CP-02          | DC            |
+      | Vienna South       | CP-03          | DC            |
+      | Vienna South       | CP-04          | AC            |
+      | Vienna West        | CP-01          | DC            |
+      | Vienna West        | CP-02          | AC            |
+      | Vienna West        | CP-03          | DC            |
+      | Vienna West        | CP-04          | AC            |
+      | Vienna West        | CP-05          | DC            |
+      | Graz Central       | CP-01          | DC            |
+      | Graz Central       | CP-02          | AC            |
+      | Linz Central       | CP-01          | AC            |
+      | Linz Central       | CP-02          | DC            |
+      | Linz Central       | CP-03          | AC            |
+      | Salzburg Central   | CP-01          | DC            |
+      | Salzburg Central   | CP-02          | DC            |
+      | Salzburg Central   | CP-03          | AC            |
+      | Salzburg Central   | CP-04          | AC            |
+      | Innsbruck Central  | CP-01          | AC            |
+      | Innsbruck Central  | CP-02          | DC            |
+      | Innsbruck Central  | CP-03          | AC            |
+      | Innsbruck Central  | CP-04          | DC            |
+      | Innsbruck Central  | CP-05          | AC            |
+      | Klagenfurt Central | CP-01          | AC            |
+      | Klagenfurt Central | CP-02          | DC            |
+      | St Poelten Central | CP-01          | DC            |
+      | St Poelten Central | CP-02          | AC            |
+      | St Poelten Central | CP-03          | DC            |
     When the Owner views all Locations
-    Then the Location overview is:
-      | Location | Charging Point | Charging Mode | Operating Status |
-      | Vienna Central | CP-01 | AC | Available |
-      | Vienna Central | CP-02 | DC | Available |
-      | Vienna North | CP-01 | AC | Available |
-      | Vienna North | CP-02 | AC | Available |
-      | Vienna North | CP-03 | DC | Available |
-      | Vienna South | CP-01 | AC | Available |
-      | Vienna South | CP-02 | DC | Available |
-      | Vienna South | CP-03 | DC | Available |
-      | Vienna South | CP-04 | AC | Available |
-      | Vienna West | CP-01 | DC | Available |
-      | Vienna West | CP-02 | AC | Available |
-      | Vienna West | CP-03 | DC | Available |
-      | Vienna West | CP-04 | AC | Available |
-      | Vienna West | CP-05 | DC | Available |
-      | Graz Central | CP-01 | DC | Available |
-      | Graz Central | CP-02 | AC | Available |
-      | Linz Central | CP-01 | AC | Available |
-      | Linz Central | CP-02 | DC | Available |
-      | Linz Central | CP-03 | AC | Available |
-      | Salzburg Central | CP-01 | DC | Available |
-      | Salzburg Central | CP-02 | DC | Available |
-      | Salzburg Central | CP-03 | AC | Available |
-      | Salzburg Central | CP-04 | AC | Available |
-      | Innsbruck Central | CP-01 | AC | Available |
-      | Innsbruck Central | CP-02 | DC | Available |
-      | Innsbruck Central | CP-03 | AC | Available |
-      | Innsbruck Central | CP-04 | DC | Available |
-      | Innsbruck Central | CP-05 | AC | Available |
-      | Klagenfurt Central | CP-01 | AC | Available |
-      | Klagenfurt Central | CP-02 | DC | Available |
-      | St Poelten Central | CP-01 | DC | Available |
-      | St Poelten Central | CP-02 | AC | Available |
-      | St Poelten Central | CP-03 | DC | Available |
-    And the EV Charging Network has 10 Locations
-    And the Locations have the following Charging Point counts:
-      | Location | Charging Points |
-      | Vienna Central | 2 |
-      | Vienna North | 3 |
-      | Vienna South | 4 |
-      | Vienna West | 5 |
-      | Graz Central | 2 |
-      | Linz Central | 3 |
-      | Salzburg Central | 4 |
-      | Innsbruck Central | 5 |
-      | Klagenfurt Central | 2 |
-      | St Poelten Central | 3 |
+    Then the overview lists the Locations in this order with these numbers of Charging Points:
+      | Location           | Charging Points |
+      | Vienna Central     | 2               |
+      | Vienna North       | 3               |
+      | Vienna South       | 4               |
+      | Vienna West        | 5               |
+      | Graz Central       | 2               |
+      | Linz Central       | 3               |
+      | Salzburg Central   | 4               |
+      | Innsbruck Central  | 5               |
+      | Klagenfurt Central | 2               |
+      | St Poelten Central | 3               |
+    And the overview shows every installed Charging Point with its Charging Mode and Operating Status "Available"
 
   @O-02 @edge
   Scenario: View the EV Charging Network before the first Location is created
@@ -124,8 +123,10 @@ Feature: Manage Network
     Then the request is refused because the Location is unknown
     And the EV Charging Network has 0 Locations
 
-  # In IA6 the Owner reports observed physical use or a fault. These updates do
-  # not start or bill Charging Sessions. Session-driven updates belong to IA7.
+  # In IA6 the Owner records the observed physical status of a Charging Point.
+  # These updates do not start or bill Charging Sessions (IA7).
+  # Team assumption, not stated in the Customer Needs: a Charging Point that is
+  # Out of Order must be repaired (Available) before it can be Occupied.
   @O-06
   Scenario Outline: Record observed use, release, repair or a fault
     Given Location "Vienna Central" exists

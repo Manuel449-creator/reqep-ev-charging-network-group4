@@ -24,7 +24,7 @@ class LocationManager {
   +getNetworkStatus() NetworkStatus
 }
 class CustomerManager {
-  +registerCustomer(id, name) Customer
+  +registerCustomer(name) Customer
   +getCustomer(id) Customer
   +getCustomers() Customer[]
 }
@@ -56,6 +56,8 @@ class OperatingStatus {
 class Customer {
   -id : String
   -name : String
+  +getId() String
+  +getName() String
   +getCustomerAccount() CustomerAccount
 }
 class CustomerAccount {
@@ -64,7 +66,7 @@ class CustomerAccount {
   +topUp(amount, postedAt) TopUp
   +getPrepaidCredit() BigDecimal
   +startChargingSession(point, startedAt) ChargingSession
-  +endChargingSession(session, endedAt, chargedEnergy) void
+  +endChargingSession(endedAt, chargedEnergy) void
   +getLedger() Ledger
 }
 class PriceList {
@@ -76,14 +78,14 @@ class PriceList {
   +getParkingPrice(mode) BigDecimal
 }
 class NetworkStatus {
-  -capturedAt : Instant
+  -generatedAt : Instant
   +getLocations() Location[]
   +getCurrentPriceList(location) PriceList
   +getOperatingStatus(point) OperatingStatus
 }
 class Ledger {
+  +post(entry) void
   +getEntriesByPostedAt() LedgerEntry[]
-  +getPrepaidCredit() BigDecimal
 }
 class LedgerEntry {
   <<abstract>>
@@ -106,11 +108,11 @@ class ChargingSession {
 }
 Main "1" *-- "1" LocationManager
 Main "1" *-- "1" CustomerManager
-LocationManager "1" o-- "0..*" Location : registers
-CustomerManager "1" o-- "0..*" Customer : registers
+LocationManager "1" *-- "0..*" Location : creates
+CustomerManager "1" *-- "0..*" Customer : registers
 Location "1" *-- "0..*" ChargingPoint : installs
 Location "1" *-- "0..1" PriceList : current
-LocationManager ..> NetworkStatus : produces
+LocationManager ..> NetworkStatus : creates on request
 NetworkStatus --> "0..*" Location : reports
 ChargingPoint ..> ChargingMode
 ChargingPoint ..> OperatingStatus
@@ -120,20 +122,21 @@ Ledger "1" *-- "0..*" LedgerEntry
 LedgerEntry <|-- TopUp
 LedgerEntry <|-- ChargingSession
 ChargingSession "0..*" --> "1" ChargingPoint : uses
+CustomerAccount "1" --> "0..1" ChargingSession : active
 ```
 
 ## Domain rules and relationships
 
 - **Location** is the Glossary term for a charging station. A Location can temporarily have no Charging Points while it is being configured. Charging Point IDs are unique within a Location; each Charging Point knows exactly one owning Location.
-- Both managers are registries (aggregation). Composition expresses exclusive ownership: Location owns Charging Points; Customer owns its Customer Account; Customer Account owns Ledger; Ledger owns its entries. A LedgerEntry cannot be shared between accounts. Main creates its two managers.
-- Customer ID identifies a Customer; names may repeat. Registration creates one identified Customer Account. New prepaid credit is zero. Location and Customer constructors are package-scoped; the management classes handle creation and uniqueness. Management classes share the model package for this access boundary.
-- A Charging Point has a fixed Charging Mode and starts Available. IA6 allows the Owner to record observed physical use or a fault. Out of Order must transition to Available before Occupied. These observations do not create or bill a Charging Session.
+- Composition expresses creation and exclusive ownership: Main owns its two managers; LocationManager creates and owns the Locations; CustomerManager registers and owns the Customers (their constructors are package-scoped, so they cannot exist outside their manager); Location owns its Charging Points; Customer owns its Customer Account; Customer Account owns its Ledger; Ledger owns its entries. A LedgerEntry cannot be shared between accounts.
+- The CustomerManager assigns the Customer ID (C001, C002, ...) at Registration; names may repeat. Registration creates one Customer Account (ACC-C001, ...) with zero prepaid credit. Management classes share the model package so that they can use the package-scoped constructors.
+- A Charging Point has a fixed Charging Mode and starts Available. IA6 allows the Owner to record observed physical use or a fault. Team assumption (not stated in the Customer Needs): Out of Order must transition to Available before Occupied. These observations do not create or bill a Charging Session.
 - **IA7 start preconditions:** Customer Account has positive prepaid credit; Charging Point is Available; its Location has a Price List. A Location without a Price List may be configured but cannot be used for a Charging Session. Starting captures the applicable energy/parking prices and changes Available to Occupied.
-- **IA7 time semantics:** startedAt and endedAt are instants of the Charging Session. Charging Duration is derived from these instants, not supplied independently. postedAt is the accounting/posting time for sorting the Ledger. An ongoing Charging Session has no endedAt yet. The billing policy for fractions of a minute must be agreed before IA7 implementation.
-- **IA7 settlement:** Charging Cost is Charged Energy times the captured energy price plus derived Charging Duration times the captured parking price. Settlement reduces prepaid credit and posts the Charging Session to the account's Ledger. Ending releases the point to Available unless a fault requires it to remain Out of Order.
+- **IA7 time semantics:** startedAt and endedAt are instants of the Charging Session. Charging Duration is derived from these instants, not supplied independently. A Customer Account has at most one active (ongoing) Charging Session; it has no endedAt yet and is **not** part of the Ledger. postedAt is the accounting time used to sort the Ledger: a Top-up is posted when it is made, a Charging Session when it is settled (postedAt = endedAt). The billing policy for fractions of a minute must be agreed before IA7 implementation.
+- **IA7 settlement:** Charging Cost is Charged Energy times the captured energy price plus derived Charging Duration times the captured parking price. Settlement posts the Charging Session to the Ledger and reduces prepaid credit. **prepaidCredit is stored only in the Customer Account**; it always equals the sum of all Ledger entry amounts (Top-ups positive, Charging Sessions negative). The Ledger stores entries only, so there is a single source for the balance. Ending releases the point to Available unless a fault requires it to remain Out of Order.
 - A ChargingSession references only its ChargingPoint. The Location is obtained through that point, avoiding contradictory Location/point arguments. The price snapshots remain unchanged when the current Price List changes.
-- Network Status reports current Location-specific prices and every Charging Point's Operating Status at capturedAt. It is an informational snapshot, not another owner of those objects.
-- Main and the test suite use the same explicit example-data files. Example quantities are test fixtures and do not belong to the domain model.
+- Network Status is a read-only report that the LocationManager creates on request. It references the current Locations and shows their current Price List and every Charging Point's Operating Status; generatedAt records when it was requested. It does not copy or own these objects, so a new request is needed to see later changes.
+- Example quantities (10 Locations, 2 to 5 Charging Points, 5 Customers) are specified in the feature files; Main loads the same data from `src/main/resources/examples/`. They are example data and do not belong to the domain model.
 
 ## Scope and traceability
 
